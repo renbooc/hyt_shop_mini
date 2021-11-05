@@ -41,9 +41,7 @@
           </block>
         </view>
         <view wx:if="{{floor.describe.length > 0}}" class="vice-name">{{floor.describe}}</view>
-        <navigator url="/pages/goods-search/goods-search?category_id={{floor.id}}" hover-class="none">
-          <image wx:if="{{floor.big_images.length > 0}}" src="{{floor.big_images}}" mode="aspectFit" class="dis-block" />
-        </navigator>
+      
       </view>
       <view class="goods-list" wx:if="{{floor.goods.length > 0}}">
         <view wx:for="{{floor.goods}}" wx:key="keys" wx:for-item="goods" class="goods bg-white">
