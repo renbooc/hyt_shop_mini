@@ -51,7 +51,7 @@
             <image src="{{goods.images}}" mode="aspectFit" />
             <view class="goods-base">
               <view class="goods-title single-text">{{goods.title}}</view>
-              <view class="sales-price">{{price_symbol}}{{goods.min_price}}</view>
+              <view class="sales-price">{{price_symbol}}{{goods.price}}</view>
             </view>
           </navigator>
         </view>
