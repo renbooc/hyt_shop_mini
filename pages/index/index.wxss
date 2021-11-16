@@ -79,16 +79,18 @@
   margin: 0 auto;
 }
 .floor-list .goods-list .goods {
-  width: calc(50% - 2rpx);
+  width: calc(50% - 12rpx);
   float: left;
   border-bottom: 1px solid #eee;
   padding-bottom: 10rpx;
+  margin: 5rpx;
 }
 .floor-list .goods-list .goods:nth-of-type(2n + 1) {
   border-right: 1px solid #eee;
 }
 .floor-list .goods-list .goods image {
-  width: 100%;
+  margin-left: 5%;
+  width: 90%;
   height: 380rpx;
 }
 .floor-list .goods-list .goods-base {
@@ -96,10 +98,19 @@
 }
 .floor-list .goods-list .goods-base .goods-title {
   line-height: 52rpx;
-  font-size: 32rpx;
+  font-size: 30rpx;
+}
+.floor-list .goods-list .goods-base .goods-other {
+  line-height: 30rpx;
+  font-size: 20rpx;
+}
+.floor-list .goods-list .goods-base .price-display {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
 .floor-list .goods-list .goods-base .sales-price {
-  font-size: 30rpx;
+  font-size: 24rpx;
 }
 
 

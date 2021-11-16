@@ -27,7 +27,7 @@
   </block>
 
   <!-- 标题 -->
-  <view class="goods-title multi-text" style="color:{{goods.title_color}}">{{goods.title}}</view>
+  <view class="goods-title multi-text" style="color:{{goods.title_color}}">{{goods.title}}（{{goods.brand_name}}）</view>
 
   <!-- 限时秒杀 -->
   <view wx:if="{{plugins_limitedtimediscount_is_valid == 1}}">
@@ -37,7 +37,7 @@
 
   <!-- 基础息 -->
   <view class="goods-base bg-white">
-    <view class="goods-price single-text">
+    <!-- <view class="goods-price single-text">
       <view class="goods-share tc" bindtap="popup_share_event">
         <image src="/images/goods-detail-share-icon.png" mode="scaleToFill" class="dis-block" />
         <view class="cr-888">分享</view>        
@@ -45,6 +45,22 @@
       <text wx:if="{{(show_field_price_text || null) != null}}" class="price-icon">{{show_field_price_text}}</text>
       <text class="sales-price">{{price_symbol}}{{goods.price}}</text>
       <view wx:if="{{(goods.original_price || null) != null && goods.original_price != '0.00'}}" class="original-price">{{price_symbol}}{{goods.original_price}}</view>
+    </view> -->
+    <view class="base-grid oh">
+      <view class="fl tl">
+        <text class="cr-888">供货价</text>
+        <text class="cr-main">{{price_symbol}}{{goods.price}}</text>
+      </view>
+      <view class="fl tc">
+        <text class="cr-888">零售价</text>
+        <text class="cr-main">{{price_symbol}}{{goods.pop_price}}</text>
+      </view>
+      <view class="fl tr">
+        <navigator url="/pages/goods-comment/goods-comment?goods_id={{goods.id}}" hover-class="none">
+          <text class="cr-888">毛利率</text>
+          <text class="cr-main">{{goods.interest_rate}}%</text>
+        </navigator>
+      </view>
     </view>
     <view class="base-grid oh">
       <view class="fl tl">
@@ -62,6 +78,9 @@
         </navigator>
       </view>
     </view>
+    <view class="base-grid">商品规格：{{goods.product_spec}} {{goods.medium_package}}{{goods.inventory_unit}}</view>
+    <view class="base-grid">生产企业：{{goods.manu_ent}}</view>
+    <view class="base-grid">件装数：{{goods.packing_spec}}</view>
   </view>
 
   <!-- 优惠劵 -->
