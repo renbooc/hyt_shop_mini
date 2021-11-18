@@ -51,6 +51,7 @@ Page({
         if (res.data.code == 0) {
           var data = res.data.data;
           self.setData({
+            user: data.user,
             data_bottom_line_status: true,
             banner_list: data.banner_list || [],
             navigation: data.navigation || [],

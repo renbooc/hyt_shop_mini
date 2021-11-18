@@ -133,6 +133,7 @@ Page({
           if (res.data.code == 0) {
             var data = res.data.data;
             self.setData({
+              user: data.user,
               goods: data.goods,
               indicator_dots: (data.goods.photo.length > 1),
               autoplay: (data.goods.photo.length > 1),
