@@ -210,3 +210,8 @@
   color: #f7b240;
   font-size: 32rpx;
 }
+
+/**
+*赠品
+*/
+.gift {color:#f00; font-size: 22rpx;display:inline-block;}

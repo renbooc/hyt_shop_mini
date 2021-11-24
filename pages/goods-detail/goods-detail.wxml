@@ -1,5 +1,8 @@
 <view wx:if="{{goods != null}}" class="page">
   <!-- 轮播图片 -->
+  <view wx:if="{{goods.is_new == 1}}" class="am-cf plugins-goodsphototag plugins-goodsphototag-top-right">
+      <image class="plugins-goodsphototag-img" src="/images/new.png"></image>
+  </view>
   <swiper
     indicator-dots="{{indicator_dots}}"
     indicator-color="{{indicator_color}}"
@@ -14,7 +17,6 @@
       </swiper-item>
     </block>
   </swiper>
-
   <!-- 视频 -->
   <block wx:if="{{goods.video.length > 0}}">
     <view wx:if="{{goods_video_is_autoplay}}" class="goods-video">
@@ -29,6 +31,7 @@
   <!-- 标题 -->
   <view class="goods-title multi-text" style="color:{{goods.title_color}}">{{goods.title}}（{{goods.brand_name}}）</view>
 
+  <view wx:if="{{goods.promotion != ''}}" class="goods-promotion ellipsis">促 销:{{goods.promotion}}</view>
   <!-- 限时秒杀 -->
   <view wx:if="{{plugins_limitedtimediscount_is_valid == 1}}">
     <import src="/pages/lib/limitedtimediscount/goods-detail.wxml" />

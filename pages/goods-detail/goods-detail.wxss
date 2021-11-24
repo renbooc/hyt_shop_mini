@@ -346,3 +346,45 @@
   width: 100%;
 }
 
+
+
+/*新品图标*/
+.plugins-goodsphototag {
+  z-index: 2;
+  position: absolute;
+}
+.plugins-goodsphototag .plugins-goodsphototag-img {
+  max-width: 120rpx;
+  max-height: 120rpx;
+  padding: 0rpx;
+}
+.plugins-goodsphototag-top-left {
+  top: 0;
+  left: 0;
+  text-align: left;
+}
+.plugins-goodsphototag-top-right {
+  top: 0;
+  right: 0;
+  text-align: right;
+}
+/* 文字自动隐藏 */
+.ellipsis {
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;      
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+  color: #666;
+}
+
+/*活动药品提示*/
+.goods-promotion{ 
+  background-color: red;
+  color: white;
+  width: 97%;
+  vertical-align: middle;
+  padding: 10rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}

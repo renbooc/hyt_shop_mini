@@ -23,8 +23,8 @@
     margin-right: 20rpx;
 }
 .goods-base {
+  width: 400rpx;
   min-height: 160rpx;
-  margin-left: 180rpx;
 }
 .goods-price {
     position: relative;
@@ -148,3 +148,8 @@
 .exhibition-mode-data .items {
     padding-left: 0;
 }
+
+/**
+*赠品
+*/
+.gift {color:#f00; font-size: 22rpx;display:inline-block;}

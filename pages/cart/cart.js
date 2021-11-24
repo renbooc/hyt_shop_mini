@@ -359,10 +359,14 @@ Page({
   buy_submit_event(e) {
     var selected_count = 0;
     var ids = [];
+    var stockArr = [];
+    var goods_id = [];
     var temp_data_list = this.data.data_list;
     for (var i in temp_data_list) {
       if ((temp_data_list[i]['selected'] || false) == true) {
         ids.push(temp_data_list[i]['id']);
+        stockArr.push(temp_data_list[i]['stock']);
+        goods_id.push(temp_data_list[i]['goods_id']);
         selected_count++;
       }
     }
@@ -375,7 +379,9 @@ Page({
     // 进入订单确认页面
     var data = {
       "buy_type": "cart",
-      "ids": ids.join(',')
+      "ids": ids.join(','),
+      "stockArr": stockArr.join(','),
+      "goods_id": goods_id.join(',')
     };
     wx.navigateTo({
       url: '/pages/buy/buy?data=' + JSON.stringify(data)

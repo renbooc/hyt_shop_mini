@@ -43,8 +43,13 @@
       <view class="goods-list" wx:if="{{floor.goods.length > 0}}">
         <view wx:for="{{floor.goods}}" wx:key="keys" wx:for-item="goods" class="goods bg-white">
           <navigator url="/pages/goods-detail/goods-detail?goods_id={{goods.id}}" hover-class="none">
+            <view class="more-tips">
+                <view wx:if="{{goods.is_new == 1}}" class="more-tips-discount more-new-product">新品</view>
+                <view wx:if="{{goods.b_type == 1}}" class="more-tips-discount more-first-buy">首购</view>
+            </view>
             <image src="{{goods.images}}" mode="aspectFit" />
             <view class="goods-base">
+              <view wx:if="{{goods.promotion != ''}}" class="goods-promotion ellipsis">{{goods.promotion}}</view>
               <view class="goods-title single-text">{{goods.title}}（{{goods.brand_name}}）</view>
               <view class="single-text goods-other">商品规格：{{goods.product_spec}} {{goods.medium_package}}{{goods.inventory_unit}}</view>
               <view class="single-text goods-other">生产企业：{{goods.manu_ent}}</view>

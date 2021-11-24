@@ -216,3 +216,57 @@
   right: 15rpx;
   bottom: 15rpx;
 }
+
+/*标签*/
+.more-tips{
+  z-index: 2;
+  position: absolute;
+  float: left;
+  width: 100%;
+  text-align: left;
+}
+.more-tips .more-tips-discount{
+  font-size: 24rpx;
+  color: #ffffff;
+  height: 40rpx;
+  padding: 0 20rpx;
+  line-height: 40rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  display: inline-block;
+  vertical-align: 6rpx;
+  margin-left: 6rpx;
+  margin-top: 10rpx;
+}
+/*新品-标签*/
+.more-tips .more-new-product{
+  border: 2rpx solid #e1251b;
+  background-color: #e1251b;
+}
+/*首购*/
+.more-tips .more-first-buy{
+  border: 2rpx solid #2D7BD8;
+  background-color: #2D7BD8;
+}
+
+
+/* 文字自动隐藏 */
+.ellipsis {
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;      
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+  color: #666;
+}
+
+/*活动药品提示*/
+.goods-promotion{ 
+  background-color: red;
+  color: white;
+  width: 98%;
+  vertical-align: middle;
+  padding: 10rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}
