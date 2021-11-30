@@ -215,3 +215,13 @@
 *赠品
 */
 .gift {color:#f00; font-size: 22rpx;display:inline-block;}
+
+
+/*门店 */
+.select-shop{
+  box-sizing: border-box;
+  height: 100rpx;
+  line-height: 100rpx;
+  padding: 0 10rpx;
+  width: 100%;
+}

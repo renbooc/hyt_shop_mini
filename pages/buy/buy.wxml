@@ -10,19 +10,29 @@
         <view class="item fl {{site_model == item.value ? 'cr-main' : 'cr-666'}}" data-value="{{item.value}}" bindtap="buy_header_nav_event">{{item.name}}</view>
       </block>
     </view>
-
+    <!-- 门店-->
+    <view wx:if="{{user_list.position == 1}}" class="select-shop bg-white">
+      <picker name="shop" bindchange="bindShopListChange" value="{{shop_value}}" range="{{shop_list}}" range-key="name">
+          <view class="name">{{shop_list[shop_value].name || default_shop}}</view>
+      </picker>
+    </view>
     <!-- 地址 -->
     <block wx:if="{{common_site_type == 0 || common_site_type == 2 || common_site_type == 4}}">
       <view class="address bg-white arrow-right" bindtap="address_event">
         <view wx:if="{{address != null}}">
           <view class="address-base oh">
-            <text wx:if="{{(address.alias || null) != null}}" class="address-alias">{{address.alias}}</text>
+            <!-- <text wx:if="{{(address.alias || null) != null}}" class="address-alias">{{address.alias}}</text> -->
             <text>{{address.name}}</text>
             <text class="fr">{{address.tel}}</text>
           </view>
           <view class="address-detail oh">
             <image class="icon fl" src="/images/user-address.png" mode="widthFix" />
-            <view class="text fr">{{address.province_name}}{{address.city_name}}{{address.county_name}}{{address.address}}</view>
+            <view class="text fr">
+              <text wx:if="{{address.province_name != null}}">{{address.province_name}}</text>
+              <text wx:if="{{address.city_name != null}}">{{address.city_name}}</text>
+              <text wx:if="{{address.county_name != null}}">{{address.county_name}}</text>
+              {{address.address}}
+            </view>
           </view>
         </view>
         <view wx:if="{{address == null}}" class="no-address cr-888">

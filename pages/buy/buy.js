@@ -30,6 +30,13 @@ Page({
     plugins_choice_coupon_value: [],
     popup_plugins_coupon_status: false,
     popup_plugins_coupon_index: null,
+
+    //门店
+    default_shop: "请选择门店",
+    shop_list:[],
+    shop_id: null,
+    shop_value: null,
+
   },
   onLoad(params) {
     //params['data'] = '{"buy_type":"goods","goods_id":"1","stock":"1","spec":"[]"}';
@@ -105,6 +112,7 @@ Page({
               common_site_type: data.common_site_type || 0,
               extraction_address: data.base.extraction_address || [],
               plugins_coupon_data: data.plugins_coupon_data || null,
+              user_list: data.user_list,
             });
 
             // 优惠劵选择处理
@@ -137,6 +145,9 @@ Page({
 
             // 支付方式
             this.payment_list_data(data.payment_list);
+
+            //门店获取
+            this.get_shop_list();
           }
         } else {
           this.setData({
@@ -156,6 +167,30 @@ Page({
           data_list_loding_msg: '服务器请求出错',
         });
         
+        app.showToast("服务器请求出错");
+      }
+    });
+  },
+  // 获取门店
+  get_shop_list() {
+    var self = this;
+    wx.request({
+      url: app.get_request_url("me", "shop"),
+      method: "POST",
+      data: {},
+      dataType: "json",
+      header: { 'content-type': 'application/x-www-form-urlencoded' },
+      success: res => {
+        if (res.data.code == 0) {
+          var data = res.data.data;
+          self.setData({
+            shop_list: data
+          });
+        } else {
+          app.showToast(res.data.msg);
+        }
+      },
+      fail: () => {
         app.showToast("服务器请求出错");
       }
     });
@@ -356,6 +391,46 @@ Page({
       scale: 18,
       name: data.name || data.alias || '',
       address: (data.province_name || '') + (data.city_name || '') + (data.county_name || '') + (data.address || ''),
+    });
+  },
+  bindShopListChange(e) {
+    if(e.detail.value >= 0)
+    {
+      var value = e.detail.value,
+        data = this.data.shop_list[value];
+      this.setData({
+        shop_value: value,
+        shop_id: data.id,
+      });
+
+      //改为门店地址
+      this.change_address();
+    }
+  },
+  // 变更为门店地址
+  change_address(e) {
+    wx.request({
+      url: app.get_request_url("address", "shop"),
+      method: "POST",
+      data: { "shop_id": this.data.shop_id},
+      dataType: "json",
+      header: { 'content-type': 'application/x-www-form-urlencoded' },
+      success: res => {
+        if (res.data.code == 0) {
+          var data = res.data.data;
+          this.data.params.shop_id = this.data.shop_id;
+          this.data.params.use_shop_account = 1;
+          this.setData({
+            address: data[0],
+            address_id: data[0].id,
+          });
+        } else {
+          app.showToast(res.data.msg);
+        }
+      },
+      fail: () => {
+        app.showToast("服务器请求出错");
+      }
     });
   },
 });
