@@ -90,6 +90,7 @@ Page({
               }
             }
             this.setData({
+              user: res.data.user,
               data_list: temp_data_list,
               data_total: res.data.data.total,
               data_page_total: res.data.data.page_total,
