@@ -39,6 +39,7 @@ Page({
 
   },
   onLoad(params) {
+    console.log(params);
     //params['data'] = '{"buy_type":"goods","goods_id":"1","stock":"1","spec":"[]"}';
     if((params.data || null) != null && app.get_length(JSON.parse(params.data)) > 0)
     {
@@ -89,6 +90,7 @@ Page({
     data['address_id'] = this.data.address_id;
     data['payment_id'] = this.data.payment_id;
     data['site_model'] = this.data.site_model;
+
     wx.request({
       url: app.get_request_url("index", "buy"),
       method: "POST",
@@ -99,6 +101,7 @@ Page({
         wx.hideLoading();
         if (res.data.code == 0) {
           var data = res.data.data;
+          console.log(data);
           if (data.goods_list.length == 0)
           {
             this.setData({data_list_loding_status: 0});

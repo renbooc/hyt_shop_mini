@@ -1,6 +1,6 @@
 <view wx:if="{{goods != null}}" class="page">
   <!-- 轮播图片 -->
-  <view wx:if="{{goods.is_new == 1}}" class="am-cf plugins-goodsphototag plugins-goodsphototag-top-right">
+  <view wx:if="{{goods.is_new == 1}}" class="am-cf plugins-goodsphototag plugins-goodsphototag-top-left">
       <image class="plugins-goodsphototag-img" src="/images/new.png"></image>
   </view>
   <swiper
@@ -186,7 +186,7 @@
         <view class="goods-popup-base-content">
           <view class="goods-price">
             <view class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</view>
-            <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view>
+            <!-- <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view> -->
           </view>
           <view class="inventory">
             <text class="cr-888">库存</text>
@@ -198,7 +198,7 @@
 
       <view class="goods-popup-content">
         <!-- 商品属性 -->
-        <view wx:if="{{goods_specifications_choose.length > 0}}" class="goods-attr-choose">
+        <!-- <view wx:if="{{goods_specifications_choose.length > 0}}" class="goods-attr-choose">
           <view wx:for="{{goods_specifications_choose}}" wx:key="key" wx:for-index="key" class="item br-b">
             <view class="title">{{item.name}}</view>
             <view wx:if="{{item.value.length > 0}}" class="spec">
@@ -210,7 +210,7 @@
               </block>
             </view>
           </view>
-        </view>
+        </view> -->
 
         <!-- 购买数量 -->
         <view class="goods-buy-number oh">

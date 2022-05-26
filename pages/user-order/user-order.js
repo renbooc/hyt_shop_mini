@@ -24,6 +24,8 @@ Page({
     ],
     nav_status_index: 0,
     order_select_ids: [],
+    //累计选中订单金额
+    total_price_select: 0 
   },
 
   onLoad(params) {
@@ -127,6 +129,7 @@ Page({
                 temp_data_list.push(temp_data[i]);
               }
             }
+          
             this.setData({
               data_list: temp_data_list,
               data_total: res.data.data.total,
@@ -319,7 +322,10 @@ Page({
         }
       }
     }
-    this.setData({ data_list: temp_data_list });
+    this.setData({ 
+      data_list: temp_data_list,
+      total_price_select: 0
+    });
   },
 
   // 取消
@@ -452,7 +458,9 @@ Page({
 
   // 选中处理
   selected_event(e) {
-    var oid = e.currentTarget.dataset.oid || 0;
+    var oid = e.currentTarget.dataset.oid.id || 0;
+    var total_price = parseFloat(e.currentTarget.dataset.oid.total_price)
+
     var temp_select_ids = this.data.order_select_ids;
     if(temp_select_ids.indexOf(oid) == -1)
     {
@@ -466,7 +474,10 @@ Page({
         }
       }
     }
-    this.setData({order_select_ids: temp_select_ids});
+    this.setData({
+      order_select_ids: temp_select_ids,
+      total_price_select: this.data.total_price_select + total_price
+    });
   },
 
   // 合并支付
@@ -475,5 +486,6 @@ Page({
       is_show_payment_popup: true,
       temp_pay_value: this.data.order_select_ids.join(',')
     });
+  
   },
 });

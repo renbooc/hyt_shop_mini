@@ -84,6 +84,7 @@
   border-bottom: 1px solid #eee;
   padding-bottom: 10rpx;
   margin: 5rpx;
+  position: relative;
 }
 .floor-list .goods-list .goods:nth-of-type(2n + 1) {
   border-right: 1px solid #eee;
@@ -194,7 +195,7 @@
   margin-bottom: 10rpx;
 }
 .limitedtimediscount .goods-list .goods-base .goods-price {
-  color: #f40;
+  color: #d2364c;
   font-weight: bold;
   font-size: 32rpx;
 }
@@ -262,11 +263,14 @@
 
 /*活动药品提示*/
 .goods-promotion{ 
-  background-color: red;
+  background-color: #ff4400;
   color: white;
-  width: 98%;
-  vertical-align: middle;
-  padding: 10rpx;
-  border-radius: 10rpx;
-  font-size: 24rpx;
+  width: 88%;
+  /* vertical-align: middle; */
+  padding: 5rpx;
+  margin-left: 10rpx;
+  /* border-radius: 5rpx; */
+  font-size: 20rpx;
+  position:absolute;
+  bottom: 100px;
 }

@@ -87,6 +87,7 @@ Page({
     //params['goods_id']=2;
     this.setData({params: params});
     this.init();
+  
 
     // 显示分享菜单
     app.show_share_menu();
@@ -94,6 +95,7 @@ Page({
 
   onShow() {
     wx.setNavigationBarTitle({title: (this.data.goods == null) ? app.data.common_pages_title.goods_detail : this.data.goods.title});
+  
   },
 
   // 获取数据列表
@@ -178,7 +180,7 @@ Page({
             {
               this.plugins_limitedtimediscount_countdown();
             }
-
+           
             // 标题
             wx.setNavigationBarTitle({ title: data.goods.title });
 
@@ -622,6 +624,7 @@ Page({
         return false;
       } else {
         // 属性
+        console.log(this.data)
         var temp_data = this.data.goods_specifications_choose;
         var sku_count = temp_data.length;
         var active_count = 0;
@@ -639,13 +642,13 @@ Page({
               }
             }
           }
-          if(active_count < sku_count)
-          {
-            app.showToast('请选择属性');
-            return false;
-          }
+          // if(active_count < sku_count)
+          // {
+          //   app.showToast('请选择属性');
+          //   return false;
+          // }
         }
-        
+        console.log(this.data.buy_event_type);
         // 操作类型
         switch (this.data.buy_event_type) {
           case 'buy' :
@@ -656,6 +659,8 @@ Page({
               "stock": this.data.temp_buy_number,
               "spec": JSON.stringify(spec)
             };
+            console.log("立即购买")
+            console.log(JSON.stringify(data))
             wx.navigateTo({
               url: '/pages/buy/buy?data=' + JSON.stringify(data)
             });

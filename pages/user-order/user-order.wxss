@@ -79,7 +79,9 @@
 .payment-list .item-content {
   margin: 20rpx;
   padding: 20rpx 10rpx;
+  border: 1px solid #d2364c;
 }
+
 .payment-list .item-content image {
   width: 50rpx;
   height: 50rpx !important;
@@ -101,9 +103,33 @@
  * 合并支付按钮
  */
 .pay-merge-submit {
-  width: 220rpx;
+  width: 285rpx;
   height: 70rpx !important;
   line-height: 74rpx !important;
-  left: calc(50% - 110rpx);
-  bottom: 50rpx;
+  left: calc(68% - 80rpx);
+  bottom: 40rpx;
+}
+
+.cr-444{
+  color: #444 !important;
+  font-weight: bold !important;
+  margin-left: 6rpx;
+}
+
+.pay-submit-select{
+  background-color: #d2364c !important;
+  color: #fff !important;
+  border: 1rpx solid #d2364c;
+}
+.nav_total_pay{
+  height: 80rpx;
+  width: auto;
+  background-color: fff;
+  position: fixed;
+  left: 100px;
+  bottom: 0;
+}
+.nav_total_select{
+  position: fixed;
+  left: 40px;
 }

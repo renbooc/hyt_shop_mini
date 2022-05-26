@@ -77,7 +77,6 @@ Page({
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
           var data = res.data.data;
-
           // 数据赋值
           this.setData({
             data_list: data.data,
@@ -90,6 +89,7 @@ Page({
             common_is_exhibition_mode_btn_text: data.common_is_exhibition_mode_btn_text || '立即咨询',
             customer_service_tel: data.customer_service_tel || null,
           });
+
 
           // 导航购物车处理
           var cart_total = data.common_cart_total || 0;
@@ -188,9 +188,11 @@ Page({
         if (res.data.code == 0) {
           temp_data_list[index]['stock'] = buy_number;
           this.setData({ data_list: temp_data_list });
-
           // 选择处理
           this.selected_calculate();
+          app.showToast(res.data.msg,"success");
+          this.init();
+
         } else {
           if (app.is_login_check(res.data)) {
             app.showToast(res.data.msg);
@@ -369,6 +371,12 @@ Page({
         goods_id.push(temp_data_list[i]['goods_id']);
         selected_count++;
       }
+      
+      if (ids.indexOf(temp_data_list[i]['owner_id']) >= 0 && ids.indexOf(temp_data_list[i]['id']) < 0) {
+        ids.push(temp_data_list[i]['id']);
+        stockArr.push(temp_data_list[i]['stock']);
+        goods_id.push(temp_data_list[i]['goods_id']);
+      }
     }
     
     if (selected_count <= 0) {
@@ -381,8 +389,9 @@ Page({
       "buy_type": "cart",
       "ids": ids.join(','),
       "stockArr": stockArr.join(','),
-      "goods_id": goods_id.join(',')
+      "goods_id": goods_id.join(','),
     };
+
     wx.navigateTo({
       url: '/pages/buy/buy?data=' + JSON.stringify(data)
     });

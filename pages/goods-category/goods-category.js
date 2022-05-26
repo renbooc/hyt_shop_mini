@@ -6,12 +6,15 @@ Page({
     data_list: [],
     category_show_level: 3,
     data_content: null,
+    params: null,
+    post_data: {},
+    goods_list: null,
+    init_category_id: '909'
   },
 
   onShow() {
-    wx.setNavigationBarTitle({title: app.data.common_pages_title.goods_category});
+    wx.setNavigationBarTitle({ title: app.data.common_pages_title.goods_category });
     this.init();
-
     // 显示分享菜单
     app.show_share_menu();
   },
@@ -33,28 +36,30 @@ Page({
       success: res => {
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
-            var category = res.data.data.category;
-            var data_content = [];
-            var index = this.data.nav_active_index || 0;
-            if (category.length > 0)
-            {
-              category[index]['active'] = 'nav-active';
-              data_content = category[index];
-            }
-            this.setData({
-              data_list: category,
-              category_show_level: res.data.data.category_show_level || 3,
-              data_content: data_content,
-              data_list_loding_status: category.length == 0 ? 0 : 3,
-              data_bottom_line_status: true,
-            });
-          } else {
-            this.setData({
-              data_list_loding_status: 0,
-              data_bottom_line_status: true,
-            });
-            app.showToast(res.data.msg);
+          var category = res.data.data.category;
+
+          var data_content = [];
+          var index = this.data.nav_active_index || 0;
+          if (category.length > 0) {
+            category[index]['active'] = 'nav-active';
+            data_content = category[index];
           }
+          this.setData({
+            data_list: category,
+            category_show_level: res.data.data.category_show_level || 3,
+            data_content: data_content,
+            data_list_loding_status: category.length == 0 ? 0 : 3,
+            data_bottom_line_status: true,
+          });
+
+        } else {
+          this.setData({
+            data_list_loding_status: 0,
+            data_bottom_line_status: true,
+          });
+
+          app.showToast(res.data.msg);
+        }
       },
       fail: () => {
         wx.stopPullDownRefresh();
@@ -65,6 +70,12 @@ Page({
         app.showToast("服务器请求出错");
       }
     });
+    //默认显示909分类商品
+    if (!this.data.post_data) {
+      this.getCategoryGoodsList(this.data.init_category_id)
+    } else {
+      this.getCategoryGoodsList(this.data.post_data)
+    }
   },
 
   // 下拉刷新
@@ -72,24 +83,60 @@ Page({
     this.init();
   },
 
-  // 导航事件
+  // 导航事件 2022-04-27
   nav_event(e) {
     var index = e.currentTarget.dataset.index;
     var temp_data = this.data.data_list;
-    for(var i in temp_data)
-    {
+    var category_id = e.currentTarget.dataset.value;  //分类id
+
+    for (var i in temp_data) {
       temp_data[i]['active'] = (index == i) ? 'nav-active' : '';
+
     }
     this.setData({
       data_list: temp_data,
-      data_content: temp_data[index],
-      nav_active_index: index,
+      nav_active_index: index
     });
+
+    // 参数
+    // var params = this.data.params;
+    var post_data = this.data.post_data;
+    // post_data['page'] = this.data.data_page;
+    post_data['category_id'] = category_id;
+
+    this.getCategoryGoodsList(post_data);
+    this.data.post_data['category_id'] = category_id;
+  },
+
+  //根据分类id获取商品数据  2022-04-27
+  getCategoryGoodsList(post_data) {
+    wx.showLoading({title: '加载中...'});
+    wx.request({
+      url: app.get_request_url("index", "search"),
+      method: "POST",
+      data: post_data,
+      dataType: "json",
+      header: { 'content-type': 'application/x-www-form-urlencoded' },
+      success: res => {
+        wx.hideLoading();
+        wx.stopPullDownRefresh();
+        if (res.data.code == 0) {
+          if (res.data.data.data.length > 0) {
+            var goods_list = []
+            goods_list = res.data.data;
+          }
+        }
+        this.setData({
+          goods_list: goods_list,
+          data_list_loding_status: 1
+        });
+      }
+    })
   },
 
   // 事件
   category_event(e) {
-    wx.navigateTo({ url: '/pages/goods-search/goods-search?category_id=' + e.currentTarget.dataset.value});
+    wx.navigateTo({ url: '/pages/goods-detail/goods-detail?goods_id=' + e.currentTarget.dataset.value });
   },
 
   // 自定义分享
@@ -102,4 +149,6 @@ Page({
       path: '/pages/goods-category/goods-category?referrer=' + user_id
     };
   },
+
+
 });

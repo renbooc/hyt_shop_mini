@@ -79,7 +79,6 @@ Page({
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
           var data = res.data.data;
-
           // 订单数量处理
           var temp_user_order_status_list = this.data.user_order_status_list;
           if ((data.user_order_status || null) != null && data.user_order_status.length > 0) {

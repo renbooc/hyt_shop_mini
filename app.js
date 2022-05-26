@@ -68,7 +68,7 @@ App({
     // 请求地址
     // request_url: "https://www.hsyy100.com/",
     // request_url: 'http://www.yth.com/',
-    request_url: 'https://test.tkxls.cn/',
+    request_url: 'https://nice.hsyy100.com/',
 
     // 基础信息
     application_title: "和盛医药健康",
@@ -501,9 +501,11 @@ App({
         // 内部页面
         case 1:
           if (this.is_tabbar_pages(value))
-          {
+          {      
             wx.switchTab({ url: value });
-          } else {
+          } else if(value == 'pages/user-order/user-order'){
+            wx.navigateTo({ url: '../user-order/user-order' });
+          } else{
             wx.navigateTo({ url: value });
           }
           break;
@@ -542,22 +544,22 @@ App({
    * msg    [string]  提示信息
    * status [string]  状态 默认error [正确success, 错误error]
    */
-  showToast(msg, status)
-  {
-    if ((status || 'error') == 'success')
-    {
-      wx.showToast({
-        title: msg,
-        duration: 3000
-      });
-    } else {
-      wx.showToast({
-        image: '/images/default-toast-error.png',
-        title: msg,
-        duration: 3000
-      });
-    }
-  },
+   showToast(msg, status)
+   {
+     if ((status || 'error') == 'success')
+     {
+       wx.showToast({
+         title: msg,
+         duration: 3000
+       });
+     } else {
+       wx.showToast({
+         image: '/images/default-toast-error.png',
+         title: msg,
+         duration: 3000
+       });
+     }
+   },
 
   /**
    * alert确认框

@@ -16,7 +16,7 @@
     <!-- 一级内导航 -->
     <view class='left-nav'>
       <block wx:for="{{data_list}}" wx:key="key">
-        <view class='items {{item.active || ""}}' data-index="{{index}}" bindtap='nav_event'>
+        <view class='items {{item.active || ""}}' data-index="{{index}}" data-value="{{item.id}}" bindtap='nav_event'>
           <text>{{item.name}}</text>
         </view>
       </block>
@@ -45,9 +45,39 @@
           </block>
           <!-- 三级模式 -->
           <block wx:if="{{category_show_level == 3}}">
-            <block wx:for="{{data_content.items}}" wx:key="key" wx:for-item="v">
+            <block wx:for="{{goods_list.data}}" wx:key="key" wx:for-item="v">
               <view class="bg-white oh">
-                <view class="tc two-name" data-value="{{v.id}}" bindtap="category_event">{{v.name}}</view>
+                <!-- <view class="tc two-name" data-value="{{v.id}}" bindtap="category_event">{{v.name}}</view> -->
+                <view class="tc" data-value="{{v.id}}" bindtap="category_event">
+                  <!-- 右边明细 -->
+                  <view class="bg-white goods-item">
+                    <!-- 图片/链接 -->
+                   <view>
+                    <view wx:if="{{v.is_new == 1}}" class="am-cf plugins-goodsphototag plugins-goodsphototag-top-left">
+                      <image class="plugins-goodsphototag-img" src="/images/new.png"></image>  
+                    </view>
+                    <view class="gift" wx:if="{{v.promotion}}">
+                      <image src="/images/gift.png"></image>
+                    </view>
+                    <image class="goods-image fl" src="{{v.images}}" mode="aspectFill" />
+                   </view>
+                    
+                    <!-- 基础 -->
+                    <view class="goods-base">
+                      <view class="goods-title multi-text">{{v.title}}</view>
+                      <view class="goods-spec single-text">{{v.product_spec}}</view>
+                      <view class="goods-spec single-text">{{v.manu_ent}}</view>
+                    </view>
+                    <!-- 价格 -->
+                    <view>
+                      <text class="goods-price">￥{{v.price}}</text>
+                      <view class="goods-image-cart fr">
+                        <image src="/images/cart.png" mode="aspectFill" />
+                      </view>
+
+                    </view>
+                  </view>
+                </view>
                 <block wx:if="{{v.items.length > 0}}">
                   <block wx:for="{{v.items}}" wx:key="key" wx:for-item="vs">
                     <view class="content-item" data-value="{{vs.id}}" bindtap="category_event">

@@ -26,6 +26,9 @@
   width: 400rpx;
   min-height: 160rpx;
 }
+.goods-base .goods-spec{
+  font-size: 24rpx;
+}
 .goods-price {
     position: relative;
 }
@@ -127,8 +130,8 @@
     border-radius: 0;
 }
 .selected .icon {
-    width: 50rpx;
-    height: 50rpx !important;
+    width: 36rpx;
+    height: 36rpx !important;
     margin: 0 10rpx;
     vertical-align: middle;
 }

@@ -89,6 +89,7 @@ Page({
                 temp_data_list.push(temp_data[i]);
               }
             }
+            console.log(res)
             this.setData({
               user: res.data.user,
               data_list: temp_data_list,

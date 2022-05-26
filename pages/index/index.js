@@ -47,7 +47,7 @@ Page({
       success: res => {
         wx.stopPullDownRefresh();
         self.setData({load_status: 1});
-
+		
         if (res.data.code == 0) {
           var data = res.data.data;
           self.setData({
@@ -109,7 +109,7 @@ Page({
       app.showToast("请输入搜索关键字");
       return false;
     }
-
+    
     // 进入搜索页面
     wx.navigateTo({
       url: '/pages/goods-search/goods-search?keywords='+keywords

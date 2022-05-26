@@ -7,7 +7,7 @@ page{
     height: 100vh;
 }
 .content {
-    padding: 30% 40rpx 0 40rpx;
+    padding: 10% 40rpx 0 40rpx;
 }
 .content .mobile{
     width: 100%;

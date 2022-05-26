@@ -102,10 +102,12 @@ textarea {
 .dis-block { display: block; }
 
 .cr-main { color: #d2364c; }
+/* .cr-main { color: #009b4c; } */
 .cr-666 { color: #666; }
 .cr-888 { color: #888; }
 .cr-ccc { color: #ccc; }
 .cr-fff { color: #fff; }
+.cr-444 { color: #444; }
 
 .my-btn-default{
     font-size: 38rpx;
@@ -191,8 +193,8 @@ textarea {
 }
 
 .sales-price {
-    color: #f40;
-    font-weight: bold;
+    color: #e23f36;
+    /* font-weight: bold; */
     font-size: 32rpx;
 }
 .original-price {
