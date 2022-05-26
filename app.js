@@ -550,11 +550,13 @@ App({
      {
        wx.showToast({
          title: msg,
+         icon: 'none',
          duration: 3000
        });
      } else {
        wx.showToast({
-         image: '/images/default-toast-error.png',
+         // image: '/images/default-toast-error.png',
+         icon: 'none',
          title: msg,
          duration: 3000
        });
