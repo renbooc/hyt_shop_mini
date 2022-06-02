@@ -66,9 +66,9 @@ App({
     },
 
     // 请求地址
-    // request_url: "https://www.hsyy100.com/",
+    request_url: "https://www.hsyy100.com/",
     // request_url: 'http://www.yth.com/',
-    request_url: 'https://nice.hsyy100.com/',
+    // request_url: 'https://nice.hsyy100.com/',
 
     // 基础信息
     application_title: "和盛医药健康",
