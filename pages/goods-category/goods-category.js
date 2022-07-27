@@ -1,154 +1,345 @@
 const app = getApp();
 Page({
-  data: {
-    data_list_loding_status: 1,
-    nav_active_index: 0,
-    data_list: [],
-    category_show_level: 3,
-    data_content: null,
-    params: null,
-    post_data: {},
-    goods_list: null,
-    init_category_id: '909'
-  },
+	data: {
+		price_symbol: app.data.price_symbol,
+		data_list_loding_status: 1,
+		nav_active_index: 0,
+		data_list: [],
+		category_show_level: 3,
+		data_content: null,
+		params: null,
+		post_data: {},
+		goods_list: null,
+		init_category_id: '909',
 
-  onShow() {
-    wx.setNavigationBarTitle({ title: app.data.common_pages_title.goods_category });
-    this.init();
-    // 显示分享菜单
-    app.show_share_menu();
-  },
+		popup_status: false,
 
-  // 获取数据
-  init() {
-    // 加载loding
-    this.setData({
-      data_list_loding_status: 1,
-    });
+		goods_spec_base_price: 0,
+		goods_spec_base_inventory: 0,
+		goods_spec_base_images: '',
+		goods_spec_base_inventory_unit: '',
+		temp_buy_number: 1,
+		goods_spec_base_goodsid: '',
+		goods_spec_base_spec: '',
 
-    // 加载loding
-    wx.request({
-      url: app.get_request_url("category", "goods"),
-      method: "POST",
-      data: {},
-      dataType: "json",
-      header: { 'content-type': 'application/x-www-form-urlencoded' },
-      success: res => {
-        wx.stopPullDownRefresh();
-        if (res.data.code == 0) {
-          var category = res.data.data.category;
+		goods_specifications_choose: [],
+		buy_event_type: 'buy',
 
-          var data_content = [];
-          var index = this.data.nav_active_index || 0;
-          if (category.length > 0) {
-            category[index]['active'] = 'nav-active';
-            data_content = category[index];
-          }
-          this.setData({
-            data_list: category,
-            category_show_level: res.data.data.category_show_level || 3,
-            data_content: data_content,
-            data_list_loding_status: category.length == 0 ? 0 : 3,
-            data_bottom_line_status: true,
-          });
+		// 购物车快捷导航
+		quick_nav_cart_count: 0,
 
-        } else {
-          this.setData({
-            data_list_loding_status: 0,
-            data_bottom_line_status: true,
-          });
 
-          app.showToast(res.data.msg);
-        }
-      },
-      fail: () => {
-        wx.stopPullDownRefresh();
-        this.setData({
-          data_list_loding_status: 2,
-          data_bottom_line_status: true,
-        });
-        app.showToast("服务器请求出错");
-      }
-    });
-    //默认显示909分类商品
-    if (!this.data.post_data) {
-      this.getCategoryGoodsList(this.data.init_category_id)
-    } else {
-      this.getCategoryGoodsList(this.data.post_data)
-    }
-  },
+	},
 
-  // 下拉刷新
-  onPullDownRefresh() {
-    this.init();
-  },
+	onShow() {
+		wx.setNavigationBarTitle({
+			title: app.data.common_pages_title.goods_category
+		});
+		this.init();
+		// 显示分享菜单
+		app.show_share_menu();
+	},
 
-  // 导航事件 2022-04-27
-  nav_event(e) {
-    var index = e.currentTarget.dataset.index;
-    var temp_data = this.data.data_list;
-    var category_id = e.currentTarget.dataset.value;  //分类id
+	// 获取数据
+	init() {
+		// 加载loding
+		this.setData({
+			data_list_loding_status: 1,
+		});
 
-    for (var i in temp_data) {
-      temp_data[i]['active'] = (index == i) ? 'nav-active' : '';
+		// 加载loding
+		wx.request({
+			url: app.get_request_url("category", "goods"),
+			method: "POST",
+			data: {},
+			dataType: "json",
+			header: {
+				'content-type': 'application/x-www-form-urlencoded'
+			},
+			success: res => {
+				wx.stopPullDownRefresh();
+				if (res.data.code == 0) {
+					var category = res.data.data.category;
 
-    }
-    this.setData({
-      data_list: temp_data,
-      nav_active_index: index
-    });
+					var data_content = [];
+					var index = this.data.nav_active_index || 0;
+					if (category.length > 0) {
+						category[index]['active'] = 'nav-active';
+						data_content = category[index];
+					}
+					this.setData({
+						data_list: category,
+						category_show_level: res.data.data.category_show_level || 3,
+						data_content: data_content,
+						data_list_loding_status: category.length == 0 ? 0 : 3,
+						data_bottom_line_status: true,
+					});
 
-    // 参数
-    // var params = this.data.params;
-    var post_data = this.data.post_data;
-    // post_data['page'] = this.data.data_page;
-    post_data['category_id'] = category_id;
+				} else {
+					this.setData({
+						data_list_loding_status: 0,
+						data_bottom_line_status: true,
+					});
 
-    this.getCategoryGoodsList(post_data);
-    this.data.post_data['category_id'] = category_id;
-  },
+					app.showToast(res.data.msg);
+				}
+			},
+			fail: () => {
+				wx.stopPullDownRefresh();
+				this.setData({
+					data_list_loding_status: 2,
+					data_bottom_line_status: true,
+				});
+				app.showToast("服务器请求出错");
+			}
+		});
+		//默认显示909分类商品
+		if (!this.data.post_data) {
+			this.getCategoryGoodsList(this.data.init_category_id)
+		} else {
+			this.getCategoryGoodsList(this.data.post_data)
+		}
+	},
 
-  //根据分类id获取商品数据  2022-04-27
-  getCategoryGoodsList(post_data) {
-    wx.showLoading({title: '加载中...'});
-    wx.request({
-      url: app.get_request_url("index", "search"),
-      method: "POST",
-      data: post_data,
-      dataType: "json",
-      header: { 'content-type': 'application/x-www-form-urlencoded' },
-      success: res => {
-        wx.hideLoading();
-        wx.stopPullDownRefresh();
-        if (res.data.code == 0) {
-          if (res.data.data.data.length > 0) {
-            var goods_list = []
-            goods_list = res.data.data;
-          }
-        }
-        this.setData({
-          goods_list: goods_list,
-          data_list_loding_status: 1
-        });
-      }
-    })
-  },
+	// 下拉刷新
+	onPullDownRefresh() {
+		this.init();
+	},
 
-  // 事件
-  category_event(e) {
-    wx.navigateTo({ url: '/pages/goods-detail/goods-detail?goods_id=' + e.currentTarget.dataset.value });
-  },
+	// 导航事件 2022-04-27
+	nav_event(e) {
+		var index = e.currentTarget.dataset.index;
+		var temp_data = this.data.data_list;
+		var category_id = e.currentTarget.dataset.value; //分类id
 
-  // 自定义分享
-  onShareAppMessage() {
-    var user = app.get_user_cache_info() || null;
-    var user_id = (user != null && (user.id || null) != null) ? user.id : 0;
-    return {
-      title: app.data.application_title,
-      desc: app.data.application_describe,
-      path: '/pages/goods-category/goods-category?referrer=' + user_id
-    };
-  },
+		for (var i in temp_data) {
+			temp_data[i]['active'] = (index == i) ? 'nav-active' : '';
 
+		}
+		this.setData({
+			data_list: temp_data,
+			nav_active_index: index
+		});
+
+		// 参数
+		// var params = this.data.params;
+		var post_data = this.data.post_data;
+		// post_data['page'] = this.data.data_page;
+		post_data['category_id'] = category_id;
+
+		this.getCategoryGoodsList(post_data);
+		this.data.post_data['category_id'] = category_id;
+	},
+
+	//根据分类id获取商品数据  2022-04-27
+	getCategoryGoodsList(post_data) {
+		wx.showLoading({
+			title: '加载中...'
+		});
+		wx.request({
+			url: app.get_request_url("index", "search"),
+			method: "POST",
+			data: post_data,
+			dataType: "json",
+			header: {
+				'content-type': 'application/x-www-form-urlencoded'
+			},
+			success: res => {
+				wx.hideLoading();
+				wx.stopPullDownRefresh();
+				if (res.data.code == 0) {
+					if (res.data.data.data.length > 0) {
+						var goods_list = []
+						goods_list = res.data.data;
+					}
+				}
+				this.setData({
+					goods_list: goods_list,
+					data_list_loding_status: 1
+				});
+			}
+		})
+	},
+
+	// 事件
+	category_event(e) {
+		wx.navigateTo({
+			url: '/pages/goods-detail/goods-detail?goods_id=' + e.currentTarget.dataset.value
+		});
+	},
+
+	// 自定义分享
+	onShareAppMessage() {
+		var user = app.get_user_cache_info() || null;
+		var user_id = (user != null && (user.id || null) != null) ? user.id : 0;
+		return {
+			title: app.data.application_title,
+			desc: app.data.application_describe,
+			path: '/pages/goods-category/goods-category?referrer=' + user_id
+		};
+	},
+
+	//加入购物车
+	cart_submit_event(e) {
+		this.setData({
+			popup_status: true,
+			buy_event_type: 'cart',
+		});
+
+		var goods_id = e.currentTarget.dataset.value
+		//请求商品
+		wx.request({
+			url: app.get_request_url("detail", "goods"),
+			method: "POST",
+			data: {
+				goods_id: goods_id
+			},
+			dataType: "json",
+			header: {
+				'content-type': 'application/x-www-form-urlencoded'
+			},
+			success: res => {
+				if (res.data.code == 0) {
+					console.log(res.data.data)
+					this.setData({
+						goods_spec_base_goodsid: res.data.data.goods.id,
+						goods_spec_base_spec: res.data.data.goods.product_spec,
+						goods_spec_base_price: res.data.data.goods.price,
+						goods_spec_base_inventory: res.data.data.goods.inventory,
+						goods_spec_base_images: res.data.data.goods.images,
+						goods_spec_base_inventory_unit: res.data.data.goods.inventory_unit,
+						temp_buy_number: res.data.data.goods.medium_package
+					});
+				}
+			}
+
+		})
+
+	},
+
+	// 加入购物车弹层关闭
+	popup_close_event(e) {
+		this.setData({
+			popup_status: false
+		});
+	},
+
+	// 确认
+	goods_buy_confirm_event(e) {
+		var user = app.get_user_info(this, 'goods_buy_confirm_event');
+		if (user != false) {
+			// 用户未绑定用户则转到登录页面
+			if (app.user_is_need_login(user)) {
+				wx.navigateTo({
+					url: "/pages/login/login?event_callback=goods_buy_confirm_event"
+				});
+				return false;
+			} else {
+				// 属性
+				console.log(this.data)
+				var temp_data = this.data.goods_specifications_choose;
+				var sku_count = temp_data.length;
+				var active_count = 0;
+				var spec = [];
+				if (sku_count > 0) {
+					for (var i in temp_data) {
+						for (var k in temp_data[i]['value']) {
+							if ((temp_data[i]['value'][k]['is_active'] || null) != null) {
+								active_count++;
+								spec.push({
+									"type": temp_data[i]['name'],
+									"value": temp_data[i]['value'][k]['name']
+								});
+							}
+						}
+					}
+					// if(active_count < sku_count)
+					// {
+					//   app.showToast('请选择属性');
+					//   return false;
+					// }
+				}
+				console.log(this.data.buy_event_type);
+				// // 操作类型
+				switch (this.data.buy_event_type) {
+					case 'buy':
+						// 进入订单确认页面
+						// var data = {
+						// 	"buy_type": "goods",
+						// 	"goods_id": this.data.goods.id,
+						// 	"stock": this.data.temp_buy_number,
+						// 	"spec": JSON.stringify(spec)
+						// };
+						// console.log("立即购买")
+						// console.log(JSON.stringify(data))
+						// wx.navigateTo({
+						// 	url: '/pages/buy/buy?data=' + JSON.stringify(data)
+						// });
+						//this.popup_close_event();
+						break;
+
+					case 'cart':
+						var spec = []
+						this.goods_cart_event(spec);
+						break;
+
+					default:
+						app.showToast("操作事件类型有误");
+				}
+			}
+		}
+	},
+
+	// 加入购物车事件
+	goods_cart_event(spec) {
+		console.log(spec)
+		console.log(this.data.goods_spec_base_goodsid)
+		console.log(this.data.temp_buy_number)
+
+		var user = app.get_user_info(this, 'goods_buy_confirm_event');
+		if (user != false) {
+			// 用户未绑定用户则转到登录页面
+			if (app.user_is_need_login(user)) {
+				wx.navigateTo({
+					url: "/pages/login/login?event_callback=goods_buy_confirm_event"
+				});
+				return false;
+			} else {
+				wx.showLoading({
+					title: '处理中...'
+				});
+				wx.request({
+					url: app.get_request_url('save', 'cart'),
+					method: 'POST',
+					data: {
+						"goods_id": this.data.goods_spec_base_goodsid,
+						"stock": this.data.temp_buy_number,
+						"spec": JSON.stringify(spec)
+					},
+					dataType: 'json',
+					success: (res) => {
+				 	console.log(res)
+						wx.hideLoading();
+						if (res.data.code == 0) {
+							this.setData({
+								quick_nav_cart_count: res.data.data
+							});
+							this.popup_close_event();
+							app.showToast(res.data.msg, "success");
+						} else {
+							if (app.is_login_check(res.data, this, 'goods_buy_confirm_event')) {
+								app.showToast(res.data.msg);
+							}
+						}
+					},
+					fail: () => {
+						wx.hideLoading();
+
+						app.showToast('服务器请求出错');
+					}
+				});
+			}
+		}
+	},
 
 });

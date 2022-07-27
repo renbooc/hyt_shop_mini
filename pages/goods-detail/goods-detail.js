@@ -349,6 +349,7 @@ Page({
 
   // 加入购物车事件
   goods_cart_event(spec) {
+
     var user = app.get_user_info(this, 'goods_buy_confirm_event');
     if (user != false) {
       // 用户未绑定用户则转到登录页面
