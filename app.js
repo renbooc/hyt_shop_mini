@@ -31,6 +31,7 @@ App({
     tabbar_pages: [
       "/pages/index/index",
       "/pages/goods-category/goods-category",
+	  "/pages/quick-order/quick-order",
       "/pages/cart/cart",
       "/pages/user/user",
     ],
@@ -63,6 +64,7 @@ App({
       "coupon": "领劵中心",
       "user_coupon": "优惠劵",
       "extraction_address": "自提地址",
+	  "quick-order": "快速下单",
     },
 
     // 请求地址

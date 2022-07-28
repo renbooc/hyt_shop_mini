@@ -11,7 +11,8 @@ Page({
 		post_data: {},
 		goods_list: null,
 		init_category_id: '909',
-
+		
+		user: null,
 		popup_status: false,
 
 		goods_spec_base_price: 0,
@@ -216,7 +217,8 @@ Page({
 						temp_buy_number: res.data.data.goods.medium_package || 1,
 						medium_package: res.data.data.goods.medium_package || 1,
 						buy_min_number: res.data.data.goods.buy_min_number || 1,
-						buy_max_number: res.data.data.goods.buy_max_number || 1
+						buy_max_number: res.data.data.goods.buy_max_number || 1,
+						user: res.data.data.user,
 					});
 				}
 			}
@@ -330,7 +332,7 @@ Page({
 							});
 							this.popup_close_event();
 							app.showToast(res.data.msg, "success");
-							app.set_tab_bar_badge(2, 1, this.data.quick_nav_cart_count);
+							app.set_tab_bar_badge(3, 1, this.data.quick_nav_cart_count);
 						} else {
 							if (app.is_login_check(res.data, this, 'goods_buy_confirm_event')) {
 								app.showToast(res.data.msg);

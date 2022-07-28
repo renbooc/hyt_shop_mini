@@ -124,11 +124,11 @@
 		<view class="goods-popup-base oh br-b">
 			<image src="{{goods_spec_base_images}}" mode="scaleToFill" class="br" />
 			<view class="goods-popup-base-content">
-				<view class="goods-price">
+				<view class="goods-price" wx:if="{{user.id > 0}}">
 					<view class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</view>
 					<!-- <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view> -->
 				</view>
-				<view class="inventory">
+				<view class="inventory" wx:if="{{user.id > 0}}">
 					<text class="cr-888">库存</text>
 					<text class="cr-444">{{goods_spec_base_inventory}}</text>
 					<text class="cr-888">{{goods_spec_base_inventory_unit}}</text> 

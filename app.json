@@ -97,6 +97,12 @@
         "selectedIconPath": "/images/nav-icon-category-active.png",
         "text": "分类"
       },
+	  {
+	    "pagePath": "pages/quick-order/quick-order",
+	    "iconPath": "/images/nav-icon-quick-order.png",
+	    "selectedIconPath": "/images/nav-icon-quick-order-active.png",
+	    "text": "快速下单"
+	  },
       {
         "pagePath": "pages/cart/cart",
         "iconPath": "/images/nav-icon-cart.png",

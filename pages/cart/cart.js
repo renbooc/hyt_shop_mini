@@ -94,9 +94,9 @@ Page({
           // 导航购物车处理
           var cart_total = data.common_cart_total || 0;
           if (cart_total <= 0) {
-            app.set_tab_bar_badge(2, 0);
+            app.set_tab_bar_badge(3, 0);
           } else {
-            app.set_tab_bar_badge(2, 1, cart_total);
+            app.set_tab_bar_badge(3, 1, cart_total);
           }
         } else {
           this.setData({
@@ -275,9 +275,9 @@ Page({
           // 导航购物车处理
           var cart_total = res.data.data || 0;
           if (cart_total <= 0) {
-            app.set_tab_bar_badge(2, 0);
+            app.set_tab_bar_badge(3, 0);
           } else {
-            app.set_tab_bar_badge(2, 1, cart_total);
+            app.set_tab_bar_badge(3, 1, cart_total);
           }
 
           app.showToast(((type == 'delete') ? '删除成功' : '收藏成功'), 'success');
