@@ -18,9 +18,13 @@ Page({
 		goods_spec_base_inventory: 0,
 		goods_spec_base_images: '',
 		goods_spec_base_inventory_unit: '',
+		goods_spec_base_expire_time: '',
 		temp_buy_number: 1,
+		buy_min_number: 1,
+		buy_max_number: 1,
 		goods_spec_base_goodsid: '',
 		goods_spec_base_spec: '',
+		medium_package: 1,
 
 		goods_specifications_choose: [],
 		buy_event_type: 'buy',
@@ -208,7 +212,11 @@ Page({
 						goods_spec_base_inventory: res.data.data.goods.inventory,
 						goods_spec_base_images: res.data.data.goods.images,
 						goods_spec_base_inventory_unit: res.data.data.goods.inventory_unit,
-						temp_buy_number: res.data.data.goods.medium_package
+						goods_spec_base_expire_time: res.data.data.goods.expire_time,
+						temp_buy_number: res.data.data.goods.medium_package || 1,
+						medium_package: res.data.data.goods.medium_package || 1,
+						buy_min_number: res.data.data.goods.buy_min_number || 1,
+						buy_max_number: res.data.data.goods.buy_max_number || 1
 					});
 				}
 			}
@@ -292,10 +300,6 @@ Page({
 
 	// 加入购物车事件
 	goods_cart_event(spec) {
-		console.log(spec)
-		console.log(this.data.goods_spec_base_goodsid)
-		console.log(this.data.temp_buy_number)
-
 		var user = app.get_user_info(this, 'goods_buy_confirm_event');
 		if (user != false) {
 			// 用户未绑定用户则转到登录页面
@@ -318,7 +322,7 @@ Page({
 					},
 					dataType: 'json',
 					success: (res) => {
-				 	console.log(res)
+						console.log(res)
 						wx.hideLoading();
 						if (res.data.code == 0) {
 							this.setData({
@@ -326,6 +330,7 @@ Page({
 							});
 							this.popup_close_event();
 							app.showToast(res.data.msg, "success");
+							app.set_tab_bar_badge(2, 1, this.data.quick_nav_cart_count);
 						} else {
 							if (app.is_login_check(res.data, this, 'goods_buy_confirm_event')) {
 								app.showToast(res.data.msg);
@@ -340,6 +345,55 @@ Page({
 				});
 			}
 		}
+	},
+
+	// 数量输入事件
+	goods_buy_number_blur(e) {
+		var buy_number = parseInt(e.detail.value) || 1;
+		this.setData({
+			temp_buy_number: buy_number
+		});
+		this.goods_buy_number_func(buy_number);
+	},
+
+	// 数量操作事件
+	goods_buy_number_event(e) {
+		var type = parseInt(e.currentTarget.dataset.type) || 0;
+		var temp_buy_number = parseInt(this.data.temp_buy_number);
+		if (type == 0) {
+			var buy_number = temp_buy_number - parseInt(this.data.medium_package);
+		} else {
+			var buy_number = temp_buy_number + parseInt(this.data.medium_package);
+		}
+		this.goods_buy_number_func(buy_number);
+	},
+
+	// 数量处理方法
+	goods_buy_number_func(buy_number) {
+		var buy_min_number = parseInt(this.data.buy_min_number) || 1;
+		var buy_max_number = parseInt(this.data.buy_max_number) || 0;
+		var inventory = parseInt(this.data.goods_spec_base_inventory);
+		var inventory_unit = this.data.goods_spec_base_inventory_unit;
+		if (buy_number < buy_min_number) {
+			buy_number = buy_min_number;
+			if (buy_min_number > 1) {
+				app.showToast('起购' + buy_min_number + inventory_unit);
+			}
+		}
+		if (buy_max_number > 0 && buy_number > buy_max_number) {
+			buy_number = buy_max_number;
+			app.showToast('限购' + buy_max_number + inventory_unit);
+		}
+		if (buy_number > inventory) {
+			buy_number = inventory;
+			app.showToast('库存数量' + inventory + inventory_unit);
+		}
+		if (buy_number < parseInt(this.data.medium_package)) {
+			buy_number = parseInt(this.data.medium_package)
+		}
+		this.setData({
+			temp_buy_number: buy_number
+		});
 	},
 
 });

@@ -130,8 +130,10 @@
 				</view>
 				<view class="inventory">
 					<text class="cr-888">库存</text>
-					<text class="cr-666">{{goods_spec_base_inventory}}</text>
-					<text class="cr-888">{{goods_spec_base_inventory_unit}}</text>
+					<text class="cr-444">{{goods_spec_base_inventory}}</text>
+					<text class="cr-888">{{goods_spec_base_inventory_unit}}</text> 
+					<text class="cr-888 ml-20">效期优于</text>
+					<text class="cr-444">{{goods_spec_base_expire_time}}</text>
 				</view>
 			</view>
 		</view>
