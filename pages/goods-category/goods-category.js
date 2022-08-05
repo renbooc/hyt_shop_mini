@@ -263,29 +263,13 @@ Page({
 							}
 						}
 					}
-					// if(active_count < sku_count)
-					// {
-					//   app.showToast('请选择属性');
-					//   return false;
-					// }
+				
 				}
 				console.log(this.data.buy_event_type);
 				// // 操作类型
 				switch (this.data.buy_event_type) {
 					case 'buy':
-						// 进入订单确认页面
-						// var data = {
-						// 	"buy_type": "goods",
-						// 	"goods_id": this.data.goods.id,
-						// 	"stock": this.data.temp_buy_number,
-						// 	"spec": JSON.stringify(spec)
-						// };
-						// console.log("立即购买")
-						// console.log(JSON.stringify(data))
-						// wx.navigateTo({
-						// 	url: '/pages/buy/buy?data=' + JSON.stringify(data)
-						// });
-						//this.popup_close_event();
+				
 						break;
 
 					case 'cart':
@@ -341,7 +325,6 @@ Page({
 					},
 					fail: () => {
 						wx.hideLoading();
-
 						app.showToast('服务器请求出错');
 					}
 				});

@@ -59,6 +59,8 @@ textarea {
 /* 模块分割间距 */
 .spacing { padding-top: 20rpx; }
 .spacing-10 { padding-top: 10rpx; }
+.spacing-mb-10 { margin-bottom: 10rpx; }
+.spacing-mb-2 { margin-bottom: 2rpx; }
 .spacing-mb { margin-bottom: 20rpx; }
 .spacing-mt { margin-top: 20rpx; }
 
@@ -193,7 +195,7 @@ textarea {
 }
 
 .sales-price {
-    color: #e23f36;
+    color: #d2364c;
     /* font-weight: bold; */
     font-size: 32rpx;
 }
@@ -497,3 +499,10 @@ button[disabled].bg-primary {
 .ml-20{ margin-left: 20px; }
 .mr-20{ margin-right: 20px; }
 
+/**
+ * 字体大小
+ */
+.fs-12{ font-size: 12px; }
+.fs-14{ font-size: 14px; }
+.fs-16{ font-size: 16px; }
+.fs-32{ font-size: 32px; }

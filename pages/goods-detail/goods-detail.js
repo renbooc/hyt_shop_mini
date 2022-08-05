@@ -82,12 +82,13 @@ Page({
   onLoad(params) {
     // 启动参数处理
     params = app.launch_params_handle(params);
-    
+    console.log(params)
     // 参数赋值,初始化
     //params['goods_id']=2;
     this.setData({params: params});
     this.init();
-  
+   
+   
 
     // 显示分享菜单
     app.show_share_menu();

@@ -79,6 +79,7 @@ Page({
 
   // 获取数据
   get_data_list(is_mandatory) {
+	  console.log('is_mandatory='+is_mandatory)
     // 分页是否还有数据
     if ((is_mandatory || 0) == 0) {
       if (this.data.data_bottom_line_status == true) {
