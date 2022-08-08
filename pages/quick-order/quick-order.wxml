@@ -19,8 +19,9 @@
           <view class="goods-base">
             <view class="goods-title multi-text" >{{item.title}}</view>
             <view class="goods-spec cr-888 fs-12">{{item.product_spec}}</view>
-			 <view class="goods-spec cr-888 fs-12">{{item.manu_ent}}</view>
-			<view class="sales-price ml-5 mt-20 fl fs-14">{{price_symbol}}{{item.price}}</view>
+			<view class="goods-spec cr-888 fs-12">{{item.manu_ent}}</view>
+			<view class="sales-price ml-5 mt-20 fl">{{price_symbol}}{{item.price}}</view>
+			<view class="retail-price ml-10 fl cr-aaa" style="margin-top:22px;">{{price_symbol}}{{item.pop_price}}</view>
 			<view class="goods-image-cart fr mt-10" catchtap="cart_submit_event" data-value="{{item.id}}" >
 				<image src="/images/cart.png" mode="aspectFill" />
 			</view>
@@ -55,7 +56,8 @@
 			<image src="{{goods_spec_base_images}}" mode="scaleToFill" class="br" />
 			<view class="goods-popup-base-content">
 				<view class="goods-price" wx:if="{{user.id > 0}}">
-					<view class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</view>
+					<text class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</text>
+					<text class="retail-price ml-10 cr-aaa">{{price_symbol}}{{goods_spec_base_original_price}}</text>
 					<!-- <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view> -->
 				</view>
 				<view class="inventory" wx:if="{{user.id > 0}}">

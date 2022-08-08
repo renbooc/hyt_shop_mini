@@ -76,7 +76,8 @@
 										</view>
 										<!-- 价格 -->
 										<view>
-											<text class="goods-price">￥{{v.price}}</text>
+											<text class="sales-price">￥{{v.price}}</text>
+											<text class="retail-price ml-10 cr-aaa">￥{{v.pop_price}}</text>
 											<view class="goods-image-cart fr" catchtap="cart_submit_event" data-value="{{v.id}}" >
 												<image src="/images/cart.png" mode="aspectFill" />
 											</view>
@@ -123,7 +124,8 @@
 			<image src="{{goods_spec_base_images}}" mode="scaleToFill" class="br" />
 			<view class="goods-popup-base-content">
 				<view class="goods-price" wx:if="{{user.id > 0}}">
-					<view class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</view>
+					<text class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</text>
+					<text class="retail-price ml-10 cr-aaa">{{price_symbol}}{{goods_spec_base_original_price}}</text>
 					<!-- <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view> -->
 				</view>
 				<view class="inventory" wx:if="{{user.id > 0}}">

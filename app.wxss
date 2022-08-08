@@ -107,6 +107,7 @@ textarea {
 /* .cr-main { color: #009b4c; } */
 .cr-666 { color: #666; }
 .cr-888 { color: #888; }
+.cr-aaa { color: #aaa; }
 .cr-ccc { color: #ccc; }
 .cr-fff { color: #fff; }
 .cr-444 { color: #444; }
@@ -198,6 +199,10 @@ textarea {
     color: #d2364c;
     /* font-weight: bold; */
     font-size: 32rpx;
+}
+.retail-price {
+	font-size: 28rpx;
+	margin-left: 10rpx;
 }
 .original-price {
     color: #888;
@@ -498,6 +503,7 @@ button[disabled].bg-primary {
 .mb-20{ margin-bottom: 20px; }
 .ml-20{ margin-left: 20px; }
 .mr-20{ margin-right: 20px; }
+
 
 /**
  * 字体大小

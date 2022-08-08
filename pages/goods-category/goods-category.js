@@ -16,6 +16,7 @@ Page({
 		popup_status: false,
 
 		goods_spec_base_price: 0,
+		goods_spec_base_original_price: 0,
 		goods_spec_base_inventory: 0,
 		goods_spec_base_images: '',
 		goods_spec_base_inventory_unit: '',
@@ -210,6 +211,7 @@ Page({
 						goods_spec_base_goodsid: res.data.data.goods.id,
 						goods_spec_base_spec: res.data.data.goods.product_spec,
 						goods_spec_base_price: res.data.data.goods.price,
+						goods_spec_base_original_price: res.data.data.goods.pop_price,
 						goods_spec_base_inventory: res.data.data.goods.inventory,
 						goods_spec_base_images: res.data.data.goods.images,
 						goods_spec_base_inventory_unit: res.data.data.goods.inventory_unit,
