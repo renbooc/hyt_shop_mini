@@ -354,8 +354,8 @@
   position: absolute;
 }
 .plugins-goodsphototag .plugins-goodsphototag-img {
-  max-width: 120rpx;
-  max-height: 120rpx;
+  max-width: 100rpx;
+  max-height: 100rpx;
   padding: 0rpx;
 }
 .plugins-goodsphototag-top-left {

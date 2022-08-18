@@ -2,7 +2,7 @@ const app = getApp();
 Page({
 	data: {
 		price_symbol: app.data.price_symbol,
-		data_list_loding_status: 1,
+		data_list_loding_status: 0,
 		nav_active_index: 0,
 		data_list: [],
 		category_show_level: 3,
