@@ -111,3 +111,14 @@
  .sales-price {
   font-size: 24rpx;
 }
+
+
+/*新品图标*/
+.plugins-goodsphototag .plugins-goodsphototag-img {
+  max-width: 60rpx;
+  max-height: 60rpx;
+  padding: 0rpx;
+}
+.plugins-goodsphototag-top-left {
+	text-align: left;
+}

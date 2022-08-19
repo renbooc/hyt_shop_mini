@@ -37,6 +37,7 @@
    width: calc(50% - 5rpx);
    margin-bottom: 10rpx;
    padding-bottom: 20rpx;
+   position: relative;
 }
 .data-list .items:nth-child(2n) {
    float: right;
@@ -52,6 +53,7 @@
    text-align: left;
    font-size: 32rpx;
    padding: 0 15rpx;
+
 }
 .data-list .items .base,
 .data-list .items .base .price {
@@ -110,4 +112,15 @@
 }
 .sales-price {
  font-size: 24rpx;
+}
+
+.items .gift{
+  padding-left: 10rpx;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+.items .gift image {
+  width: 70rpx;
+  height: 36rpx !important;
 }

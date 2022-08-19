@@ -15,7 +15,7 @@ Page({
       { name: "综合", field: "default", sort: "asc", "icon": null },
       { name: "销量", field: "sales_count", sort: "asc", "icon": "default" },
       { name: "热度", field: "access_count", sort: "asc", "icon": "default" },
-      { name: "价格", field: "min_price", sort: "asc", "icon": "default" },
+      { name: "价格", field: "pop_price", sort: "asc", "icon": "default" },
       { name: "最新", field: "id", sort: "asc", "icon": "default" }
     ],
   },
@@ -89,15 +89,16 @@ Page({
                 temp_data_list.push(temp_data[i]);
               }
             }
-            // console.log(res)
+            console.log(res)
             this.setData({
               user: res.data.user,
               data_list: temp_data_list,
-              data_total: res.data.data.total,
-              data_page_total: res.data.data.page_total,
+              data_total: res.data.total,
+              data_page_total: res.data.page_total,
               data_list_loding_status: 3,
               data_page: this.data.data_page + 1
             });
+			// console.log(this.data.data_list)
 
             // 是否还有数据
             if (this.data.data_page > 1 && this.data.data_page > this.data.data_page_total)
@@ -152,6 +153,7 @@ Page({
 
   // 搜索条件
   form_submit_event(e) {
+	console.log(e.detail.value)
     this.setData({ post_data: e.detail.value, data_page: 1});
     this.popup_form_event_close();
     this.get_data_list(1);

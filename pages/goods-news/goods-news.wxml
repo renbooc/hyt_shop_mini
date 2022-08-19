@@ -15,6 +15,9 @@
 <scroll-view scroll-y="{{true}}" class="scroll-box" bindscrolltolower="scroll_lower" lower-threshold="30">
   <view class="data-list">
     <view class="items bg-white" wx:for="{{data_list}}">
+		<view  class=" plugins-goodsphototag plugins-goodsphototag-top-left">
+		    <image class="plugins-goodsphototag-img" src="/images/new.png"></image>
+		</view>
       <navigator url="/pages/goods-detail/goods-detail?goods_id={{item.id}}" hover-class="none">
         <image src="{{item.images}}" mode="aspectFit" />
         <view class="base">

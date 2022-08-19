@@ -15,7 +15,7 @@ Page({
       { name: "综合", field: "default", sort: "asc", "icon": null },
       { name: "销量", field: "sales_count", sort: "asc", "icon": "default" },
       { name: "热度", field: "access_count", sort: "asc", "icon": "default" },
-      { name: "价格", field: "min_price", sort: "asc", "icon": "default" },
+      { name: "价格", field: "pop_price", sort: "asc", "icon": "default" },
       { name: "最新", field: "id", sort: "asc", "icon": "default" }
     ],
   },
@@ -152,6 +152,7 @@ Page({
 
   // 搜索条件
   form_submit_event(e) {
+	  console.log(e.detail.value)
     this.setData({ post_data: e.detail.value, data_page: 1});
     this.popup_form_event_close();
     this.get_data_list(1);
