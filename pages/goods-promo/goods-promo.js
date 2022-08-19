@@ -79,17 +79,17 @@ Page({
         wx.hideLoading();
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
-          if (res.data.data.data.length > 0) {
+          if (res.data.data.length > 0) {
             if (this.data.data_page <= 1) {
-              var temp_data_list = res.data.data.data;
+              var temp_data_list = res.data.data;
             } else {
               var temp_data_list = this.data.data_list;
-              var temp_data = res.data.data.data;
+              var temp_data = res.data.data;
               for (var i in temp_data) {
                 temp_data_list.push(temp_data[i]);
               }
             }
-            console.log(res)
+            // console.log(res)
             this.setData({
               user: res.data.user,
               data_list: temp_data_list,
