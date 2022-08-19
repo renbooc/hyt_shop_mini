@@ -70,9 +70,9 @@ Page({
           var cart_total = data.common_cart_total || 0;
           if (cart_total <= 0)
           {
-            app.set_tab_bar_badge(2, 0);
+            app.set_tab_bar_badge(3, 0);
           } else {
-            app.set_tab_bar_badge(2, 1, cart_total);
+            app.set_tab_bar_badge(3, 1, cart_total);
           }
 
           // 限时秒杀倒计时
