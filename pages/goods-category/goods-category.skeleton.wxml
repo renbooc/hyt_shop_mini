@@ -1,0 +1,162 @@
+<!--
+此文件为开发者工具生成，生成时间: 2022/8/19 下午5:22:42
+使用方法：
+在 D:\wwwroot\shop_mini\pages\goods-category\goods-category.wxml 引入模板
+
+```
+<import src="goods-category.skeleton.wxml"/>
+<template is="skeleton" wx:if="{{loading}}" />
+```
+
+在 D:\wwwroot\shop_mini\pages\goods-category\goods-category.wxss 中引入样式
+```
+@import "./goods-category.skeleton.wxss";
+```
+
+更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view>
+      <view class="left-nav">
+        <view class="items nav-active" data-index="0" data-value="909">
+          <text class="sk-transparent sk-text-36-3636-440 sk-text" style="background-position-x: 50%;">心脑血管</text>
+        </view>
+        <view class="items" data-index="1" data-value="904">
+          <text class="sk-transparent sk-text-36-3636-695 sk-text" style="background-position-x: 50%;">抗感染药</text>
+        </view>
+        <view class="items" data-index="2" data-value="905">
+          <text class="sk-transparent sk-text-36-3636-485 sk-text" style="background-position-x: 50%;">抗感冒药</text>
+        </view>
+        <view class="items" data-index="3" data-value="907">
+          <text class="sk-transparent sk-text-36-3636-383 sk-text" style="background-position-x: 50%;">清热解毒</text>
+        </view>
+        <view class="items" data-index="4" data-value="908">
+          <text class="sk-transparent sk-text-36-3636-757 sk-text" style="background-position-x: 50%;">胃肠肝胆</text>
+        </view>
+        <view class="items" data-index="5" data-value="912">
+          <text class="sk-transparent sk-text-36-3636-793 sk-text" style="background-position-x: 50%;">滋补营养</text>
+        </view>
+        <view class="items" data-index="6" data-value="910">
+          <text class="sk-transparent sk-text-36-3636-803 sk-text" style="background-position-x: 50%;">内分泌药</text>
+        </view>
+        <view class="items" data-index="7" data-value="914">
+          <text class="sk-transparent sk-text-36-3636-154 sk-text" style="background-position-x: 50%;">五官科药</text>
+        </view>
+        <view class="items" data-index="8" data-value="915">
+          <text class="sk-transparent sk-text-36-3636-96 sk-text" style="background-position-x: 50%;">皮肤外用</text>
+        </view>
+        <view class="items" data-index="9" data-value="917">
+          <text class="sk-transparent sk-text-36-3636-388 sk-text" style="background-position-x: 50%;">解热镇痛</text>
+        </view>
+        <view class="items" data-index="10" data-value="918">
+          <text class="sk-transparent sk-text-36-3636-838 sk-text" style="background-position-x: 50%;">妇产科药</text>
+        </view>
+        <view class="items" data-index="11" data-value="920">
+          <text></text>
+        </view>
+      </view>
+      <view class="right-container">
+        <view class="right-content">
+          <view class="bg-white oh">
+            <view class="tc" data-value="8">
+              <view class="bg-white goods-item">
+                <view>
+                  <image class="goods-image fl sk-image" mode="aspectFill"></image>
+                </view>
+                <view class="goods-base">
+                  <view class="goods-title multi-text sk-transparent sk-text-8-8235-919 sk-text">苯磺酸氨氯地平片</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-354 sk-text">5mg*42片</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-752 sk-text">山西华元医药生物有限公司</view>
+                </view>
+                <view>
+                  <text class="retail-price ml-10 cr-aaa sk-transparent sk-text-14-2857-466 sk-text" style="background-position-x: 50%;">￥29.80</text>
+                  <view class="goods-image-cart fr" data-value="8">
+                    <image mode="aspectFill" class="sk-image"></image>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="bg-white oh">
+            <view class="tc" data-value="9">
+              <view class="bg-white goods-item">
+                <view>
+                  <view class="gift">
+                    <image class="sk-image"></image>
+                  </view>
+                  <image class="goods-image fl sk-image" mode="aspectFill"></image>
+                </view>
+                <view class="goods-base">
+                  <view class="goods-title multi-text sk-transparent sk-text-8-8235-57 sk-text">苯磺酸左氨氯地平片</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-796 sk-text">2.5mg*28片</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-99 sk-text">南昌弘益药业有限公司</view>
+                </view>
+                <view>
+                  <text class="retail-price ml-10 cr-aaa sk-transparent sk-text-14-2857-871 sk-text" style="background-position-x: 50%;">￥36.00</text>
+                  <view class="goods-image-cart fr" data-value="9">
+                    <image mode="aspectFill" class="sk-image"></image>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="bg-white oh">
+            <view class="tc" data-value="13">
+              <view class="bg-white goods-item">
+                <view>
+                  <image class="goods-image fl sk-image" mode="aspectFill"></image>
+                </view>
+                <view class="goods-base">
+                  <view class="goods-title multi-text sk-transparent sk-text-8-8235-608 sk-text">阿莫西林胶囊</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-930 sk-text">0.5g*27粒</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-550 sk-text">重庆科瑞制药（集团）有限公司</view>
+                </view>
+                <view>
+                  <text class="retail-price ml-10 cr-aaa sk-transparent sk-text-14-2857-501 sk-text" style="background-position-x: 50%;">￥29.80</text>
+                  <view class="goods-image-cart fr" data-value="13">
+                    <image mode="aspectFill" class="sk-image"></image>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="bg-white oh">
+            <view class="tc" data-value="139">
+              <view class="bg-white goods-item">
+                <view>
+                  <image class="goods-image fl sk-image" mode="aspectFill"></image>
+                </view>
+                <view class="goods-base">
+                  <view class="goods-title multi-text sk-transparent sk-text-8-8235-610 sk-text">阿胶</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-612 sk-text">250g</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-674 sk-text">山东东阿国胶堂阿胶药业有限公司</view>
+                </view>
+                <view>
+                  <text class="retail-price ml-10 cr-aaa sk-transparent sk-text-14-2857-668 sk-text" style="background-position-x: 50%;">￥798.00</text>
+                  <view class="goods-image-cart fr" data-value="139">
+                    <image mode="aspectFill" class="sk-image"></image>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="bg-white oh">
+            <view class="tc" data-value="164">
+              <view class="bg-white goods-item">
+                <view>
+                  <image class="goods-image fl sk-image" mode="aspectFill"></image>
+                </view>
+                <view class="goods-base">
+                  <view class="goods-title multi-text sk-transparent sk-text-8-8235-167 sk-text">盐酸二甲双胍缓释片</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-854 sk-text">0.5g*8片*4板</view>
+                  <view class="goods-spec single-text sk-transparent sk-text-14-2857-674 sk-text">重庆科瑞南海制药有限责任公司</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

@@ -1,2 +1,4 @@
 <!--pages/plugins/wallet/user/user.wxml-->
-<text>pages/plugins/wallet/user/user.wxml</text>
+<view>
+	<image src="/images/empty.png" style="width: 100px; height: 80px; margin: 100px 120px;" ></image>
+</view>

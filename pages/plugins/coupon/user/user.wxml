@@ -1,2 +1,4 @@
-<!--pages/plugins/coupon/user/user.wxml-->
-<text>pages/plugins/coupon/user/user.wxml</text>
+<view>
+	<image src="/images/empty.png" style="width: 150px; height: 100px; margin: 100px 120px;" ></image>
+	
+</view>

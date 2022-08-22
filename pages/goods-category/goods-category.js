@@ -11,7 +11,7 @@ Page({
 		post_data: {},
 		goods_list: null,
 		init_category_id: '909',
-		
+		// loading: true,
 		user: null,
 		popup_status: false,
 
