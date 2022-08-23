@@ -174,4 +174,12 @@ Page({
   navigation_event(e) {
     app.operation_event(e);
   },
+  
+  //切换账号事件
+  change_user_event() {
+	  console.log("切换账号开始.........")
+	  wx.navigateTo({
+	    url: "/pages/login/login?event_callback=init"
+	  });
+  }
 });

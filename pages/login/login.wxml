@@ -1,4 +1,5 @@
 <view wx:if="{{user != null}}" class="content">
+  <view class="login-title mt-20">登录到和盛健康</view>
   <form bindsubmit="formSubmit">
     <input type="number" placeholder="输入手机号码" maxlength="11" name="mobile" bindinput="bind_key_input" class="mobile" />
     <view class="code clearfix">

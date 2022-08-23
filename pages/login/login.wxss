@@ -51,6 +51,11 @@ page{
     height: 90rpx;
     line-height: 90rpx;
 }
+.login-title{
+	font-size: 24px; 
+	font-weight: 800px;
+	margin-bottom: 50px;
+}
 
 /**
   授权登录
