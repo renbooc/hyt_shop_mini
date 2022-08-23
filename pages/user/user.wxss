@@ -118,9 +118,7 @@
 
 /* 切换账号 */
 .user-changer {
-	margin: 20rpx;
-	padding: 0rpx 20rpx 20rpx 20rpx;
-	
+	padding: 0rpx 20rpx 0rpx 20rpx;
 }
 .btn-change{
 	background-color: #d2364c;

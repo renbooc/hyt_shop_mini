@@ -67,7 +67,7 @@
   </view>
 </view>
 
-<view class="user-change">
+<view class="user-change" wx:if="{{user}}">
 	<button class="btn-change" bindtap="change_user_event">切换账号</button>
 </view>
 
