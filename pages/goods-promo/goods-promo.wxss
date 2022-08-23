@@ -114,6 +114,7 @@
  font-size: 24rpx;
 }
 
+/* 买赠图标 */
 .items .gift{
   padding-left: 10rpx;
   position: absolute;

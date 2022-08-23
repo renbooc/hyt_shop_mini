@@ -104,7 +104,7 @@ textarea {
 .dis-block { display: block; }
 
 .cr-main { color: #d2364c; }
-/* .cr-main { color: #009b4c; } */
+.cr-info { color: #FF0000; }
 .cr-666 { color: #666; }
 .cr-888 { color: #888; }
 .cr-aaa { color: #aaa; }

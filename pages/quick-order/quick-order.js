@@ -40,6 +40,7 @@ Page({
 		goods_specifications_choose: [],
 		buy_event_type: 'buy',
 		popup_status: false,
+		goods_promotion: '',
 
 	},
 
@@ -138,8 +139,6 @@ Page({
 						
 						});
 
-
-
 						// console.log(this.data.data_list)
 
 						// 是否还有数据
@@ -237,7 +236,7 @@ Page({
 			},
 			success: res => {
 				if (res.data.code == 0) {
-					// console.log(res.data.data)
+					// console.log(res)
 					this.setData({
 						goods_spec_base_goodsid: res.data.data.goods.id,
 						goods_spec_base_spec: res.data.data.goods.product_spec,
@@ -252,7 +251,9 @@ Page({
 						buy_min_number: res.data.data.goods.buy_min_number || 1,
 						buy_max_number: res.data.data.goods.buy_max_number || 1,
 						user: res.data.data.user,
+						goods_promotion: res.data.data.goods.promotion || ''
 					});
+
 				}
 			}
 	
