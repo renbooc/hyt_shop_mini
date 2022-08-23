@@ -25,6 +25,7 @@ Page({
 
     common_app_is_online_service: 0,
     common_app_is_head_vice_nav: 0,
+	user: false,
   },
 
   onShow() {
@@ -35,6 +36,9 @@ Page({
   init(e) {
     var user = app.get_user_info(this, "init"),
       self = this;
+	  self.setData({
+		  user: user,
+	  })
     if (user != false) {
       // 用户未绑定用户则转到登录页面
       if (app.user_is_need_login(user)) {
@@ -174,4 +178,12 @@ Page({
   navigation_event(e) {
     app.operation_event(e);
   },
+  
+  //切换账号事件
+  change_user_event() {
+	  console.log("切换账号开始.........")
+	  wx.navigateTo({
+	    url: "/pages/login/login?event_callback=init"
+	  });
+  }
 });

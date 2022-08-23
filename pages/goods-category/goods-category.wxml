@@ -44,8 +44,6 @@
               </block>
             </view>
           </block>
-          <!-- <import src="goods-category.skeleton.wxml" />
-          <template is="skeleton" wx:if="{{loading}}" /> -->
           <!-- 三级模式 -->
           <block wx:if="{{category_show_level == 3}}">
 

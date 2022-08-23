@@ -1,4 +1,3 @@
-@import "./goods-category.skeleton.wxss";
 /**
  * 左侧导航
  */

@@ -23,7 +23,7 @@ Page({
     });
 
     // 标题设置
-    wx.setNavigationBarTitle({ title: (this.data.user == null) ? '授权用户信息' : '手机绑定' });
+    wx.setNavigationBarTitle({ title: (this.data.user == null) ? '授权用户信息' : '手机登录' });
   },
 
   /**

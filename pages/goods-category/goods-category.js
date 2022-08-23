@@ -161,7 +161,8 @@ Page({
 				}
 				this.setData({
 					goods_list: goods_list,
-					data_list_loding_status: 1
+					data_list_loding_status: 1,
+					user: res.data.user
 				});
 			}
 		})
