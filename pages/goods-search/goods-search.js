@@ -62,7 +62,7 @@ Page({
       data_list_loding_status: 1
     });
 
-    // 参数
+    // 参数 
     var params = this.data.params;
     var post_data = this.data.post_data;
     post_data['page'] = this.data.data_page;

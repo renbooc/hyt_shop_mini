@@ -163,7 +163,7 @@ Page({
     this.setData({ is_show_popup_form: false});
   },
 
-  // 筛选条件开启
+  // 筛选条件开启 
   popup_form_event_show(e) {
     this.setData({ is_show_popup_form: true });
   },

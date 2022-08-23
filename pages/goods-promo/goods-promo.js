@@ -169,7 +169,7 @@ Page({
     this.setData({ is_show_popup_form: true });
   },
 
-  // 筛选
+  // 筛选 
   nav_sort_event(e) {
     var index = e.currentTarget.dataset.index || 0;
     var temp_post_data = this.data.post_data;
