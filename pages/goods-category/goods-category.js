@@ -27,6 +27,7 @@ Page({
 		goods_spec_base_goodsid: '',
 		goods_spec_base_spec: '',
 		medium_package: 1,
+		goods_promotion: '',
 
 		goods_specifications_choose: [],
 		buy_event_type: 'buy',
@@ -162,7 +163,8 @@ Page({
 				this.setData({
 					goods_list: goods_list,
 					data_list_loding_status: 1,
-					user: res.data.user
+					user: res.data.user,
+					
 				});
 			}
 		})
@@ -207,7 +209,7 @@ Page({
 			},
 			success: res => {
 				if (res.data.code == 0) {
-					console.log(res.data.data)
+					// console.log(res)
 					this.setData({
 						goods_spec_base_goodsid: res.data.data.goods.id,
 						goods_spec_base_spec: res.data.data.goods.product_spec,
@@ -222,6 +224,7 @@ Page({
 						buy_min_number: res.data.data.goods.buy_min_number || 1,
 						buy_max_number: res.data.data.goods.buy_max_number || 1,
 						user: res.data.data.user,
+						goods_promotion: res.data.data.goods.promotion || ''
 					});
 				}
 			}

@@ -129,6 +129,7 @@
           <text class="cr-888 ml-20">效期优于</text>
           <text class="cr-444">{{goods_spec_base_expire_time}}</text>
         </view>
+		<view wx:if="{{(goods_promotion || null) != null}}" class="cr-main fs-12 mt-5" > {{goods_promotion}} </view>
       </view>
     </view>
 
