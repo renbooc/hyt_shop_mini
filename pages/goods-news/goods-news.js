@@ -9,6 +9,7 @@ Page({
     data_page: 1,
     params: null,
     post_data: {},
+	user: {},
     is_show_popup_form: false,
     popup_form_loading_status: false,
     search_nav_sort_list: [
@@ -89,7 +90,7 @@ Page({
                 temp_data_list.push(temp_data[i]);
               }
             }
-            console.log(res)
+            // console.log(res)
             this.setData({
               user: res.data.user,
               data_list: temp_data_list,

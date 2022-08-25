@@ -83,7 +83,7 @@ Page({
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
           var data = res.data.data;
-		  // console.log(res.data.data)
+		  console.log(res.data.data)
           // 订单数量处理
           var temp_user_order_status_list = this.data.user_order_status_list;
           if ((data.user_order_status || null) != null && data.user_order_status.length > 0) {
@@ -184,9 +184,9 @@ Page({
   },
   
   //切换账号事件
-  // change_user_event() {
-	 //  wx.navigateTo({
-	 //    url: "/pages/login/login?event_callback=init"
-	 //  });
-  // }
+  change_user_event() {
+	  wx.navigateTo({
+	    url: "/pages/login/login?event_callback=init"
+	  });
+  }
 });

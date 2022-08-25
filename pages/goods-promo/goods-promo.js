@@ -18,7 +18,7 @@ Page({
       { name: "价格", field: "pop_price", sort: "asc", "icon": "default" },
       { name: "最新", field: "id", sort: "asc", "icon": "default" }
     ],
-	user: ''
+	user: {}
   },
 
   onLoad(params) {
@@ -92,7 +92,7 @@ Page({
             }
             // console.log(res)
             this.setData({
-              user: res.data.user || '',
+              user: res.data.user,
               data_list: temp_data_list,
               data_total: res.data.total,
               data_page_total: res.data.page_total,

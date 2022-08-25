@@ -60,6 +60,10 @@
     <text class="item-name">清除缓存</text>
   </view>
 
+   <!-- <view class="nav-item br-b" bindtap="change_user_event">
+		<button type="primary" class="cr_main">切换账号</button>
+   </view> -->
+
   <view wx:if="{{customer_service_tel != null}}" class="nav-item" bindtap="call_event">
     <image src="/images/user-nav-customer-service-icon.png" class="item-icon" mode="widthFix" />
     <text class="item-name">客服电话 </text>
