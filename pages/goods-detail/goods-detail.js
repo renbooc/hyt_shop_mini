@@ -88,8 +88,6 @@ Page({
     this.setData({params: params});
     this.init();
    
-   
-
     // 显示分享菜单
     app.show_share_menu();
   },
@@ -295,11 +293,23 @@ Page({
 
   // 加入购物车
   cart_submit_event(e) {
+
+	if(this.data.goods.id == '213') {
+		app.stop_sale_goods(this.data.goods.id);
+		return
+	}
+	  
     this.setData({ popup_status: true, buy_event_type: 'cart' });
   },
 
   // 立即购买
   buy_submit_event(e) {
+	
+	if(this.data.goods.id == '213') {
+		app.stop_sale_goods(this.data.goods.id);
+		return
+	}
+	
     this.setData({ popup_status: true, buy_event_type: 'buy'});
   },
 
@@ -360,7 +370,7 @@ Page({
         });
         return false;
       } else {
-        wx.showLoading({title: '处理中...' });
+        wx.showLoading({title: '处理中...' });	
         wx.request({
           url: app.get_request_url('save', 'cart'),
           method: 'POST',
@@ -380,7 +390,6 @@ Page({
           },
           fail: () => {
             wx.hideLoading();
-
             app.showToast('服务器请求出错');
           }
         });

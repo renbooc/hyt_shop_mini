@@ -115,14 +115,3 @@
 	margin-top: 20rpx;
 	padding: 0 10rpx 20rpx 10rpx;
 }
-
-/* 切换账号 */
-.user-changer {
-	padding: 0rpx 20rpx 0rpx 20rpx;
-}
-.btn-change{
-	background-color: #d2364c;
-	border-radius: 10px;
-	margin: 20rpx;
-	color: #f2f2f2;
-}

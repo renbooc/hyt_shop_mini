@@ -730,5 +730,10 @@ App({
 			menus: ['shareAppMessage', 'shareTimeline']
 		});
 	},
+	
+	// 判断商品是否禁售
+	stop_sale_goods(id) {
+		this.showToast('此商品非卖品！');
+	}
 
 });

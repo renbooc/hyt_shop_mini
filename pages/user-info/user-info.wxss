@@ -1,1 +1,29 @@
-/* pages/user-info/user-info.wxss */
+
+.nav-box{
+	margin: 20rpx 20rpx;
+	position: relative;
+}
+ .nav-box .nav-item {
+	border-radius: 10px;
+	height: 220rpx;
+	box-sizing: border-box;
+	padding: 40rpx 20rpx;
+
+}
+.nav-item .avatar {
+	width: 100rpx;
+	height: 100rpx;
+	border-radius: 50%;
+	position: absolute;
+	top: 20rpx;
+	right: 20rpx;
+}
+.item{
+	margin-top: 40px;
+}
+.change-user{
+	border-radius: 10px;
+	height: 110rpx;
+	box-sizing: border-box;
+	padding: 40rpx 20rpx;
+}

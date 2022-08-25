@@ -1,56 +1,45 @@
 const app = getApp();
 Page({
-  data: {
-    avatar: app.data.default_user_head_src,
-    nickname: "用户名",
-    customer_service_tel: null,
-    common_user_center_notice: null,
-    message_total: 0,
-	user: false,
-  },
-
-  onShow() {
-    wx.setNavigationBarTitle({title: '个人资料'});
-    this.init();
-  },
-
-  init(e) {
-    var user = app.get_user_info(this, "init"),
-      self = this;
-	  self.setData({
-		  user: user,
-	  })
-    if (user != false) {
-      // 用户未绑定用户则转到登录页面
-      if (app.user_is_need_login(user)) {
-        wx.showModal({
-          title: '温馨提示',
-          content: '绑定手机号码',
-          confirmText: '确认',
-          cancelText: '暂不',
-          success: (result) => {
-            wx.stopPullDownRefresh();
-            if(result.confirm) {
-              wx.navigateTo({
-                url: "/pages/login/login?event_callback=init"
-              });
-            }
-            self.setData({
-              avatar: user.avatar || app.data.default_user_head_src,
-              nickname: user.nickname || '用户名',
-            });
-          },
-        });
-      } else {
-        self.setData({
-          avatar: user.avatar || app.data.default_user_head_src,
-          nickname: user.nickname || '用户名',
-        });
-        
-        self.get_data();
-      }
-    }
-  },
+	data: {
+		avatar: app.data.default_user_head_src,
+		nickname: "用户名",
+		gender: '0',
+		customer_service_tel: null,
+	},
+	onShow() {
+		wx.setNavigationBarTitle({
+			title: '个人资料'
+		});
+		this.init();
+	},
+	init() {
+		var user = app.get_user_info(this, 'init');
+		console.log(user)
+		if (user != false) {
+			// 用户未绑定用户则转到登录页面
+			if (app.user_is_need_login(user)) {
+				wx.redirectTo({
+					url: "/pages/login/login?event_callback=init"
+				});
+				return false;
+			} else {		
+				// 设置数据
+				this.setData({
+					avatar: user.avatar,
+					nickname: user.nickname,
+					gender: user.gender,
+					customer_service_tel: user.mobile,
+				});
+			}
+		}
+	},
+	
+	//切换账号
+	change_user_event() {
+		wx.redirectTo({
+			url: "/pages/login/login?event_callback=init"
+		});
+	}
 
 });
 

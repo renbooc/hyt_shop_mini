@@ -217,12 +217,19 @@ Page({
 	
 	//加入购物车
 	cart_submit_event(e) {
+		
+		var goods_id = e.currentTarget.dataset.value;
+		
+		if(goods_id == '213') {
+			app.stop_sale_goods(goods_id);
+			return
+		}
+		
 		this.setData({
 			popup_status: true,
 			buy_event_type: 'cart',
 		});
-	
-		var goods_id = e.currentTarget.dataset.value
+
 		//请求商品
 		wx.request({
 			url: app.get_request_url("detail", "goods"),
