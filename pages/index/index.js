@@ -86,7 +86,13 @@ Page({
             data_bottom_line_status: true,
           });
 
-          app.showToast(res.data.msg);
+          // app.showToast(res.data.msg);
+		  wx.showToast({
+		    title: res.data.msg,
+		    icon: 'none',
+		  	mask: true,
+		    duration: 20000
+		  })
         }
       },
       fail: () => {
