@@ -274,3 +274,15 @@
   position:absolute;
   bottom: 100px;
 }
+
+.goods-empty{
+	width: 150rpx !important;
+	height: 150rpx !important;
+	/* margin-right: 10rpx; */
+	border-radius: 50%;
+	background: #000;
+	opacity: 0.4;
+	position: absolute;
+	top: 20rpx;
+	left: 90rpx;
+}

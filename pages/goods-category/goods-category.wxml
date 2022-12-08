@@ -60,8 +60,14 @@
                       </view>
                       <view class="gift" wx:if="{{v.promotion}}">
                         <image src="/images/gift.png"></image>
-                      </view>
-                      <image class="goods-image fl" src="{{v.images}}" mode="aspectFill" />
+                      </view>			
+						  <view>
+						  	<image class="goods-image fl" src="{{v.images}}" mode="aspectFill" />
+							<view wx:if="{{v.inventory == 0}}">
+								<image class=" fl goods-empty" src="/images/goods-empty.png" mode="aspectFill" />
+							</view>	
+						  </view>				  
+                      
                     </view>
 
                     <!-- 基础 -->

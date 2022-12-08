@@ -94,6 +94,17 @@
   height: 160rpx;
   margin-right: 20rpx;
 }
+.goods-empty{
+	width: 130rpx;
+	height: 130rpx;
+	margin-right: 10rpx;
+	border-radius: 50%;
+	background: #000;
+	opacity: 0.5;
+	position: absolute;
+	top: 10rpx;
+	left: 30rpx;
+}
 .goods-base {
   width: 100%;
   min-height: 180rpx;

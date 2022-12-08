@@ -166,7 +166,13 @@ Page({
 						load_status: 1,
 					});
 					if (app.is_login_check(res.data.data, this, 'get_data_list')) {
-						app.showToast(res.msg);
+						// app.showToast(res.data.msg);
+						this.setData({
+							data_list_loding_status: 0,
+							load_status: 1,
+							data_list: [],
+							data_bottom_line_status: false,
+						})
 					}
 				}
 			},

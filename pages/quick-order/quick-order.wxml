@@ -17,7 +17,15 @@
       <view class="goods-item br-b-dashed oh">
 	  <!-- <view wx:for="{{item.items}}" wx:key="key" wx:for-item="detail" class="goods-item br-b-dashed oh"> -->
         <navigator url="/pages/goods-detail/goods-detail?goods_id={{item.id}}" hover-class="none">
-          <image class="goods-image fl ml-20" src="{{item.images}}" mode="aspectFill" />
+          
+		  
+		  <view>
+		  	<image class="goods-image fl ml-20" src="{{item.images}}" mode="aspectFill" />
+		  	<view wx:if="{{item.inventory == 0}}">
+		  		<image class=" fl ml-20 goods-empty" src="/images/goods-empty.png" mode="aspectFill" />
+		  	</view>	
+		  </view>
+		  
           <view class="goods-base">
             <view class="goods-title multi-text" >{{item.title}}</view>
             <view class="goods-spec cr-888 fs-12">{{item.product_spec}}</view>

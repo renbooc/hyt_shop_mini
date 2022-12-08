@@ -35,7 +35,6 @@ Page({
 		// 购物车快捷导航
 		quick_nav_cart_count: 0,
 
-
 	},
 
 	onShow() {
@@ -81,6 +80,7 @@ Page({
 						data_list_loding_status: category.length == 0 ? 0 : 3,
 						data_bottom_line_status: true,
 					});
+						
 
 				} else {
 					this.setData({
@@ -163,9 +163,11 @@ Page({
 				this.setData({
 					goods_list: goods_list,
 					data_list_loding_status: 1,
-					user: res.data.user,
+					user: res.data.user,	
 					
 				});
+				
+				// console.log(this.data.goods_list)
 			}
 		})
 	},
