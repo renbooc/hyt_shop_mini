@@ -100,7 +100,7 @@
 	margin-right: 10rpx;
 	border-radius: 50%;
 	background: #000;
-	opacity: 0.5;
+	opacity: 0.4;
 	position: absolute;
 	top: 10rpx;
 	left: 30rpx;
