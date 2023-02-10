@@ -4,6 +4,7 @@ Page({
     params: null,
     user: null,
     mobile: null,
+	password: null,
     verify_submit_text: '获取验证码',
     verify_loading: false,
     verify_disabled: false,
@@ -141,11 +142,12 @@ Page({
     e.detail.value['weixin_unionid'] = this.data.user.weixin_unionid || '';
     e.detail.value['app_type'] = 'weixin';
     e.detail.value['referrer'] = (params == null) ? (this.data.user.referrer || 0) : (params.referrer || 0);
+	
     if(app.fields_check(e.detail.value, validation))
     {
       wx.showLoading({title: '处理中...'});
       this.setData({form_submit_loading: true});
-
+	console.log(e.detail.value)
       // 网络请求
       wx.request({
         url: app.get_request_url('reg', 'user'),
@@ -155,7 +157,7 @@ Page({
         header: { 'content-type': 'application/x-www-form-urlencoded' },
         success: (res) => {
           wx.hideLoading();
-
+			
           if(res.data.code == 0 && (res.data.data || null) != null)
           {
             clearInterval(this.data.temp_clear_time);
@@ -186,6 +188,86 @@ Page({
           wx.hideLoading();
           this.setData({form_submit_loading: false});
 
+          app.showToast("服务器请求出错");
+        }
+      });
+    }
+  },
+  
+  
+  
+  formSubmitLogin(e)
+  {
+    // 邀请人参数
+    var params = wx.getStorageSync(app.data.cache_launch_info_key) || null;  
+  
+    // 数据验证
+    var validation = [
+      {fields: 'mobile', msg: '请填写手机号码'},
+	  {fields: 'password', msg: '请填写登录密码'},
+      // {fields: 'verify', msg: '请填写验证码'},
+      // {fields: 'weixin_openid', msg: '授权id不能为空'}
+    ];
+    e.detail.value['weixin_openid'] = this.data.user.weixin_openid;
+    e.detail.value['nickname'] = this.data.user.nickname;
+    e.detail.value['avatar'] = this.data.user.avatar;
+    e.detail.value['province'] = this.data.user.province;
+    e.detail.value['city'] = this.data.user.city;
+    e.detail.value['gender'] = this.data.user.gender;
+    e.detail.value['weixin_unionid'] = this.data.user.weixin_unionid || '';
+    e.detail.value['app_type'] = 'weixin';
+    e.detail.value['referrer'] = (params == null) ? (this.data.user.referrer || 0) : (params.referrer || 0);
+	
+	e.detail.value['accounts'] = this.data.user.mobile;
+	e.detail.value['pwd'] = this.data.user.password;
+  	e.detail.value['type'] = this.data.user.nickname;
+	
+    if(app.fields_check(e.detail.value, validation))
+    {
+      wx.showLoading({title: '处理中...'});
+      this.setData({form_submit_loading: true});
+  	console.log(e.detail.value)
+      // 网络请求
+      wx.request({
+        url: app.get_request_url('login', 'user'),
+        method: 'POST',
+        data: e.detail.value,
+        dataType: 'json',
+        header: { 'content-type': 'application/x-www-form-urlencoded' },
+        success: (res) => {
+          wx.hideLoading();
+		  console.log(res)
+  			
+          if(res.data.code == 0 && (res.data.data || null) != null)
+          {
+            clearInterval(this.data.temp_clear_time);
+            app.showToast(res.data.msg, 'success');
+            
+            wx.setStorage({
+              key: app.data.cache_user_info_key,
+              data: res.data.data
+            });
+            
+            var event_callback = this.data.params.event_callback || null;
+            setTimeout(function()
+            {
+              // 触发回调函数
+              if(event_callback != null)
+              {
+                getCurrentPages()[getCurrentPages().length-2][event_callback]();
+              }
+              wx.navigateBack();
+            }, 1000);
+          } else {
+            this.setData({form_submit_loading: false});
+            
+            app.showToast(res.data.msg);
+          }
+        },
+        fail: () => {
+          wx.hideLoading();
+          this.setData({form_submit_loading: false});
+  
           app.showToast("服务器请求出错");
         }
       });

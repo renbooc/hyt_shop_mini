@@ -139,7 +139,7 @@ Page({
 						
 						});
 
-						// console.log(this.data.data_list)
+						console.log(this.data.data_list)
 
 						// 是否还有数据
 						if (this.data.data_page > 1 && this.data.data_page > this.data

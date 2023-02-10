@@ -21,9 +21,9 @@
 		  
 		  <view>
 		  	<image class="goods-image fl ml-20" src="{{item.images}}" mode="aspectFill" />
-		  	<view wx:if="{{item.inventory == 0}}">
+		  	<!-- <view wx:if="{{item.inventory == 0}}">
 		  		<image class=" fl ml-20 goods-empty" src="/images/goods-empty.png" mode="aspectFill" />
-		  	</view>	
+		  	</view>	 -->
 		  </view>
 		  
           <view class="goods-base">

@@ -377,6 +377,7 @@ Page({
           data: { "goods_id": this.data.goods.id, "stock": this.data.temp_buy_number, "spec": JSON.stringify(spec) },
           dataType: 'json',
           success: (res) => {
+			console.log(res)
             wx.hideLoading();
             if (res.data.code == 0) {
               this.setData({ quick_nav_cart_count: res.data.data});
@@ -385,6 +386,7 @@ Page({
             } else {
               if (app.is_login_check(res.data, this, 'goods_buy_confirm_event')) {
                 app.showToast(res.data.msg);
+				// this.setData({ temp_buy_number: 20});
               }
             }
           },
