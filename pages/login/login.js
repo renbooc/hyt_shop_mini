@@ -4,7 +4,7 @@ Page({
     params: null,
     user: null,
     mobile: null,
-	password: null,
+	  password: null,
     verify_submit_text: '获取验证码',
     verify_loading: false,
     verify_disabled: false,
@@ -193,9 +193,7 @@ Page({
       });
     }
   },
-  
-  
-  
+
   formSubmitLogin(e)
   {
     // 邀请人参数
@@ -204,8 +202,8 @@ Page({
     // 数据验证
     var validation = [
       {fields: 'mobile', msg: '请填写手机号码'},
-	  {fields: 'password', msg: '请填写登录密码'},
-      // {fields: 'verify', msg: '请填写验证码'},
+	    // {fields: 'password', msg: '请填写登录密码'},
+      {fields: 'verify', msg: '请填写验证码'},
       // {fields: 'weixin_openid', msg: '授权id不能为空'}
     ];
     e.detail.value['weixin_openid'] = this.data.user.weixin_openid;
@@ -236,7 +234,7 @@ Page({
         header: { 'content-type': 'application/x-www-form-urlencoded' },
         success: (res) => {
           wx.hideLoading();
-		  console.log(res)
+		      console.log(res)
   			
           if(res.data.code == 0 && (res.data.data || null) != null)
           {
