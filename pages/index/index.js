@@ -50,6 +50,7 @@ Page({
 		
         if (res.data.code == 0) {
           var data = res.data.data;
+		  console.log("data==>", data)
           self.setData({
             user: data.user,
             data_bottom_line_status: true,

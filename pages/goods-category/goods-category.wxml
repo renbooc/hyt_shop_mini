@@ -78,7 +78,7 @@
                     </view>
                     <!-- 价格 -->
                     <view>
-                      <text class="sales-price" wx:if="{{user.id > 0}}">￥{{v.price}}</text>
+                      <text class="sales-price" wx:if="{{user.id > 0 && user.status == 0}}">￥{{v.price}}</text>
                       <text class="retail-price ml-10 cr-aaa">￥{{v.pop_price}}</text>
                       <view class="goods-image-cart fr" catchtap="cart_submit_event" data-value="{{v.id}}">
                         <image src="/images/cart.png" mode="aspectFill" />

@@ -65,7 +65,7 @@
                 <view>零售价：{{price_symbol}}{{goods.pop_price}}</view>
                 <view>件装数：{{goods.packing_spec}}</view>
               </view>
-              <view wx:if="{{user.id > 0}}" class="single-text goods-other price-display">
+              <view wx:if="{{user.id > 0 && user.status == 0}}" class="single-text goods-other price-display">
                 <view>供货价：<text class="sales-price">{{price_symbol}}{{goods.price}}</text></view>
                 <view>毛利率：<text class="sales-price">{{goods.interest_rate}}%</text></view>
               </view>

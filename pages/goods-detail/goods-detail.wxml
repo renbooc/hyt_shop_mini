@@ -54,11 +54,11 @@
         <text class="cr-888">零售价</text>
         <text class="cr-main">{{price_symbol}}{{goods.pop_price}}</text>
       </view>
-      <view wx:if="{{user.id > 0}}" class="fl tc">
+      <view wx:if="{{user.id > 0 && user.status == 0}}" class="fl tc">
         <text class="cr-888">供货价</text>
         <text class="cr-main">{{price_symbol}}{{goods.price}}</text>
       </view>
-      <view wx:if="{{user.id > 0}}" class="fl tr">
+      <view wx:if="{{user.id > 0 && user.status == 0}}" class="fl tr">
         <navigator url="/pages/goods-comment/goods-comment?goods_id={{goods.id}}" hover-class="none">
           <text class="cr-888">毛利率</text>
           <text class="cr-main">{{goods.interest_rate}}%</text>
