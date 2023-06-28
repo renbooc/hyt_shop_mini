@@ -133,6 +133,7 @@ Page({
           wx.hideLoading();
           if (res.data.code == 0) {
             var data = res.data.data;
+			console.log("date==>",data)
             self.setData({
               user: data.user,
               goods: data.goods,
@@ -148,7 +149,7 @@ Page({
               data_list_loding_status: 3,
 
               goods_spec_base_price: data.goods.price,
-              goods_spec_base_original_price: data.goods.original_price,
+              goods_spec_base_original_price: data.goods.pop_price,
               goods_spec_base_inventory: data.goods.inventory,
               goods_spec_base_images: data.goods.images,
 
@@ -309,8 +310,15 @@ Page({
 		app.stop_sale_goods(this.data.goods.id);
 		return
 	}
-	
-    this.setData({ popup_status: true, buy_event_type: 'buy'});
+	var user = app.get_user_info(this, 'buy_submit_event');
+	// console.log('user==>',user.status)
+	if(user.status != 0){
+		app.showToast('账号未激活');
+		this.setData({ popup_status: false, buy_event_type: 'buy'});
+	}else{
+		this.setData({ popup_status: true, buy_event_type: 'buy'});
+	}
+   
   },
 
   // 收藏事件

@@ -185,8 +185,8 @@
         <image src="{{goods_spec_base_images}}" mode="scaleToFill" class="br" />
         <view class="goods-popup-base-content">
           <view class="goods-price">
-            <view class="sales-price">{{price_symbol}}{{goods_spec_base_price}}</view>
-            <!-- <view wx:if="{{(goods_spec_base_original_price || null) != null && goods_spec_base_original_price > 0}}" class="original-price">{{price_symbol}}{{goods_spec_base_original_price}}</view> -->
+			<text class="sales-price"  wx:if="{{user.id > 0 && user.status == 0}}">{{price_symbol}}{{goods_spec_base_price}}</text>
+			<text class="retail-price ml-10 cr-aaa">{{price_symbol}}{{goods_spec_base_original_price}}</text>
           </view>
           <view class="inventory">
             <text class="cr-888">库存</text>
