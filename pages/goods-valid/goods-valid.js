@@ -36,7 +36,7 @@ Page({
   // 初始化
   init() {
     // 获取数据
-    // this.get_data_list();
+    this.get_data_list();
   },
 
   // 搜索
@@ -214,4 +214,8 @@ Page({
       path: '/pages/goods-search/goods-search?referrer=' + user_id+'&category_id='+category_id+'&keywords='+keywords
     };
   },
+  
+  notice_phone_show() {
+	  app.showToast("活动参与电话13510010005");
+  }
 });

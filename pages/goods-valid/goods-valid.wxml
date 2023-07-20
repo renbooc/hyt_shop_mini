@@ -15,13 +15,17 @@
 <scroll-view scroll-y="{{true}}" class="scroll-box" bindscrolltolower="scroll_lower" lower-threshold="30">
   <view class="data-list">
     <view class="items bg-white" wx:for="{{data_list}}" wx:key="key">
-	 <view class="gift">
-		<image src="/images/gift.png"></image>
+	 <view class="phone">
+		<!-- <image src="/images/gift.png"></image> -->
+		 <van-icon name="phone-circle-o" class="fs-32"/>
 	 </view>
-      <navigator url="/pages/goods-detail/goods-detail?goods_id={{item.id}}" hover-class="none">
+      <navigator url="" hover-class="none" bindtap="notice_phone_show">
         <image src="{{item.images}}" mode="aspectFit" />
         <view class="base">
 
+		  <view class="valid-title mb-5">
+			  <text>购10盒赠送2盒</text>
+		  </view>
           <view class="single-text">{{item.title}}（{{item.brand_name}}）</view>
           <view class="single-text goods-other">商品规格：{{item.product_spec}} {{item.medium_package}}{{item.inventory_unit}}</view>
               <view class="single-text goods-other">生产企业：{{item.manu_ent}}</view>

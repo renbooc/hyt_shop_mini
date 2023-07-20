@@ -114,14 +114,20 @@
  font-size: 24rpx;
 }
 
-/* 买赠图标 */
-.items .gift{
-  padding-left: 10rpx;
-  position: absolute;
-  top: 5px;
-  left: 5px;
+.valid-title{
+   font-size: 24rpx;
+   color: orangered;
 }
-.items .gift image {
+
+/* 电话图标 */
+.items .phone{
+  padding-right: 10rpx;
+  position: absolute;
+  bottom: 110px;
+  right: 5px;
+  color: orangered;
+}
+/* .items .gift image {
   width: 70rpx;
   height: 36rpx !important;
-}
+} */
