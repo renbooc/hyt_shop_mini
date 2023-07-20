@@ -6,6 +6,8 @@
     "backgroundTextStyle": "light",
     "usingComponents": {
         "component-icon-nav": "/components/icon-nav/icon-nav",
-        "component-banner": "/components/slider/slider"
+        "component-banner": "/components/slider/slider",
+        "van-grid": "/miniprogram/miniprogram_npm/@vant/weapp/grid/index",
+        "van-grid-item": "/miniprogram/miniprogram_npm/@vant/weapp/grid-item/index"
     }
 }

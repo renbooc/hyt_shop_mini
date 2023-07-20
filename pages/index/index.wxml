@@ -44,18 +44,18 @@
         <view wx:for="{{floor.goods}}" wx:key="keys" wx:for-item="goods" class="goods bg-white">
           <navigator url="/pages/goods-detail/goods-detail?goods_id={{goods.id}}" hover-class="none">
             <view class="more-tips">
-                <view wx:if="{{goods.is_new == 1}}" class="more-tips-discount more-new-product">新品</view>
-                <view wx:if="{{goods.b_type == 1}}" class="more-tips-discount more-first-buy">首购</view>
+              <view wx:if="{{goods.is_new == 1}}" class="more-tips-discount more-new-product">新品</view>
+              <view wx:if="{{goods.b_type == 1}}" class="more-tips-discount more-first-buy">首购</view>
             </view>
-            
-			
-			<view>
-				<image src="{{goods.images}}" mode="aspectFit" />
-				<view wx:if="{{goods.inventory == 0}}">
-					<image class="goods-empty" src="/images/goods-empty.png" mode="aspectFill" />
-				</view>	
-			</view>
-			
+
+
+            <view>
+              <image src="{{goods.images}}" mode="aspectFit" />
+              <view wx:if="{{goods.inventory == 0}}">
+                <image class="goods-empty" src="/images/goods-empty.png" mode="aspectFill" />
+              </view>
+            </view>
+
             <view class="goods-base">
               <view wx:if="{{goods.promotion != ''}}" class="goods-promotion ellipsis">{{goods.promotion}}</view>
               <view class="goods-title single-text">{{goods.title}}（{{goods.brand_name}}）</view>

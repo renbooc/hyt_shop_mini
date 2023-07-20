@@ -4,9 +4,9 @@
   margin-bottom: 20rpx;
 }
 .data-list .items {
-  width: calc(25% - 60rpx);
+  width: calc(20% - 60rpx);
   float: left;
-  padding: 30rpx;
+  padding: 28rpx;
 }
 .items-content {
   border-radius: 50%;
@@ -23,6 +23,7 @@
 }
 .data-list .items .title {
   margin-top: 10rpx;
+  margin-left: 20rpx;
   font-size: 28rpx;
   text-align:center;
   -o-text-overflow: ellipsis;

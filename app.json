@@ -70,7 +70,8 @@
     "pages/quick-order/quick-order",
     "pages/goods-news/goods-news",
     "pages/goods-promo/goods-promo",
-    "pages/user-info/user-info"
+    "pages/user-info/user-info",
+    "pages/goods-valid/goods-valid"
   ],
   "permission": {
     "scope.userLocation": {
