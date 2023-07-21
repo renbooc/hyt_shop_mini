@@ -18,11 +18,12 @@ Page({
       { name: "价格", field: "pop_price", sort: "asc", "icon": "default" },
       { name: "最新", field: "id", sort: "asc", "icon": "default" }
     ],
-	user: {}
+    user: {},
+    sale_info: {}
   },
 
   onLoad(params) {
-    this.setData({params: params, post_data: params});
+    this.setData({ params: params, post_data: params });
     this.init();
 
     // 显示分享菜单
@@ -30,7 +31,7 @@ Page({
   },
 
   onShow() {
-    wx.setNavigationBarTitle({title: app.data.common_pages_title.goods_valid});
+    wx.setNavigationBarTitle({ title: app.data.common_pages_title.goods_valid });
   },
 
   // 初始化
@@ -58,7 +59,7 @@ Page({
     }
 
     // 加载loding
-    wx.showLoading({title: "加载中..." });
+    wx.showLoading({ title: "加载中..." });
     this.setData({
       data_list_loding_status: 1
     });
@@ -79,7 +80,7 @@ Page({
       success: res => {
         wx.hideLoading();
         wx.stopPullDownRefresh();
-		console.log('expires===>', res)
+        console.log('expires===>', res)
         if (res.data.code == 0) {
           if (res.data.data.length > 0) {
             if (this.data.data_page <= 1) {
@@ -98,16 +99,16 @@ Page({
               data_total: res.data.total,
               data_page_total: res.data.page_total,
               data_list_loding_status: 3,
-              data_page: this.data.data_page + 1
+              data_page: this.data.data_page + 1,
+              sale_info: res.data.sale_info
             });
-			// console.log(this.data.data_list)
+            // console.log(this.data.data_list)
 
             // 是否还有数据
-            if (this.data.data_page > 1 && this.data.data_page > this.data.data_page_total)
-            {
+            if (this.data.data_page > 1 && this.data.data_page > this.data.data_page_total) {
               this.setData({ data_bottom_line_status: true });
             } else {
-              this.setData({data_bottom_line_status: false});
+              this.setData({ data_bottom_line_status: false });
             }
           } else {
             this.setData({
@@ -155,15 +156,15 @@ Page({
 
   // 搜索条件
   form_submit_event(e) {
-	console.log(e.detail.value)
-    this.setData({ post_data: e.detail.value, data_page: 1});
+    console.log(e.detail.value)
+    this.setData({ post_data: e.detail.value, data_page: 1 });
     this.popup_form_event_close();
     this.get_data_list(1);
   },
 
   // 筛选条件关闭
   popup_form_event_close(e) {
-    this.setData({ is_show_popup_form: false});
+    this.setData({ is_show_popup_form: false });
   },
 
   // 筛选条件开启
@@ -178,7 +179,7 @@ Page({
     var temp_search_nav_sort = this.data.search_nav_sort_list;
     var temp_sort = (temp_search_nav_sort[index]['sort'] == 'desc') ? 'asc' : 'desc';
     for (var i in temp_search_nav_sort) {
-      if(i != index) {
+      if (i != index) {
         if (temp_search_nav_sort[i]['icon'] != null) {
           temp_search_nav_sort[i]['icon'] = 'default';
         }
@@ -211,11 +212,21 @@ Page({
     return {
       title: app.data.application_title,
       desc: app.data.application_describe,
-      path: '/pages/goods-search/goods-search?referrer=' + user_id+'&category_id='+category_id+'&keywords='+keywords
+      path: '/pages/goods-search/goods-search?referrer=' + user_id + '&category_id=' + category_id + '&keywords=' + keywords
     };
   },
-  
+  //拨打电话
   notice_phone_show() {
-	  app.showToast("活动参与电话13510010005");
+    console.log('mobile:', this.data.sale_info.mobile)
+    wx.makePhoneCall({
+      phoneNumber: that.data.sale_info.mobile || '13787002390',
+      success: function () {
+        console.log("拨打电话成功！")
+      },
+      fail: function () {
+        console.log("拨打电话失败！")
+      }
+    })
+
   }
 });
