@@ -14,8 +14,8 @@
 <!-- 列表 -->
 <scroll-view scroll-y="{{true}}" class="scroll-box" bindscrolltolower="scroll_lower" lower-threshold="30">
   <view class="data-list">
-    <view class="items bg-white" wx:for="{{data_list}}" wx:key="key" bindtap="notice_phone_show">
-      <view class="phone">
+    <view class="items bg-white" wx:for="{{data_list}}" wx:key="key">
+      <view class="phone" bindtap="notice_phone_show" >
         <!-- <image src="/images/gift.png"></image> -->
         <van-icon name="phone-circle-o" class="fs-32" />
       </view>

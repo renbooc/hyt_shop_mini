@@ -80,11 +80,19 @@ Page({
       success: res => {
         wx.hideLoading();
         wx.stopPullDownRefresh();
-        console.log('expires===>', res)
+        // console.log('expires===>', res)
         if (res.data.code == 0) {
           if (res.data.data.length > 0) {
             if (this.data.data_page <= 1) {
-              var temp_data_list = res.data.data;
+              var temp_data_list = this.data.data_list;
+              var temp_res_data = res.data.data;
+              for( var i in temp_res_data) {
+                if (temp_res_data[i].pop_price > 0){
+                  temp_res_data[i].interest_rate = Math.floor((temp_res_data[i].pop_price - temp_res_data[i].price ) / temp_res_data[i].pop_price * 100)
+                }
+                temp_data_list.push(temp_res_data[i])
+              }
+           
             } else {
               var temp_data_list = this.data.data_list;
               var temp_data = res.data.data;
@@ -92,7 +100,7 @@ Page({
                 temp_data_list.push(temp_data[i]);
               }
             }
-            // console.log(res)
+            // console.log('temp_data_list=>', temp_data_list)
             this.setData({
               user: res.data.user,
               data_list: temp_data_list,
@@ -102,7 +110,7 @@ Page({
               data_page: this.data.data_page + 1,
               sale_info: res.data.sale_info
             });
-            // console.log(this.data.data_list)
+            console.log(this.data.data_list)
 
             // 是否还有数据
             if (this.data.data_page > 1 && this.data.data_page > this.data.data_page_total) {
