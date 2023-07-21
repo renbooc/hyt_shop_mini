@@ -19,7 +19,7 @@ Page({
       { name: "最新", field: "id", sort: "asc", "icon": "default" }
     ],
     user: {},
-    sale_info: {}
+    sale_info: null
   },
 
   onLoad(params) {
@@ -217,14 +217,27 @@ Page({
   },
   //拨打电话
   notice_phone_show() {
-    console.log('mobile:', this.data.sale_info.mobile)
-    wx.makePhoneCall({
-      phoneNumber: this.data.sale_info.mobile || '13787002390',
-      success: function () {
-        console.log("拨打电话成功！")
-      },
-      fail: function () {
-        console.log("拨打电话失败！")
+    var mobile = '13787002390'
+    if(this.data.sale_info.mobile > 0){
+      mobile = this.data.sale_info.mobile
+    }
+    wx.showModal({
+      title: '提示',
+      content: '参与活动拨打'+ mobile,
+      success (res) {
+        if (res.confirm) {
+          wx.makePhoneCall({
+            phoneNumber: mobile,
+            success: function () {
+              console.log("拨打电话成功！")
+            },
+            fail: function () {
+              console.log("拨打电话失败！")
+            }
+          })
+        } else if (res.cancel) {
+          console.log('用户点击取消')
+        }
       }
     })
 
