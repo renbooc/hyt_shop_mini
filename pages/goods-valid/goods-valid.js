@@ -219,7 +219,7 @@ Page({
   notice_phone_show() {
     console.log('mobile:', this.data.sale_info.mobile)
     wx.makePhoneCall({
-      phoneNumber: that.data.sale_info.mobile || '13787002390',
+      phoneNumber: this.data.sale_info.mobile || '13787002390',
       success: function () {
         console.log("拨打电话成功！")
       },
