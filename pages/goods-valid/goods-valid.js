@@ -80,7 +80,7 @@ Page({
       success: res => {
         wx.hideLoading();
         wx.stopPullDownRefresh();
-        // console.log('expires===>', res)
+        console.log('expires===>', res)
         if (res.data.code == 0) {
           if (res.data.data.length > 0) {
             if (this.data.data_page <= 1) {

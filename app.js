@@ -67,7 +67,7 @@ App({
 			"quick_order": "快速下单",
 			"goods_news": "新品抢购",
 			"goods_promo": "促销活动",
-			"goods_valid": "效期专区",
+			"goods_valid": "特价专区",
 		},
 
 		// 请求地址
