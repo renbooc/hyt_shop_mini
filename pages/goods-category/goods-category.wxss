@@ -99,7 +99,7 @@
 	height: 130rpx;
 	margin-right: 10rpx;
 	border-radius: 50%;
-	background: #000;
+	background: #fff;
 	opacity: 0.4;
 	position: absolute;
 	top: 10rpx;
