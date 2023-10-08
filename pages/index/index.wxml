@@ -48,7 +48,6 @@
               <view wx:if="{{goods.b_type == 1}}" class="more-tips-discount more-first-buy">首购</view>
             </view>
 
-
             <view>
               <image src="{{goods.images}}" mode="aspectFit" />
               <view wx:if="{{goods.inventory == 0}}">
