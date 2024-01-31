@@ -131,7 +131,6 @@ Page({
 			data_list: temp_data,
 			nav_active_index: index
 		});
-
 		// 参数
 		// var params = this.data.params;
 		var post_data = this.data.post_data;
@@ -155,7 +154,7 @@ Page({
 				'content-type': 'application/x-www-form-urlencoded'
 			},
 			success: res => {
-        console.log('cate===>', res)
+        // console.log('cate===>', res)
 				wx.hideLoading();
 				wx.stopPullDownRefresh();
 				if (res.data.code == 0) {
