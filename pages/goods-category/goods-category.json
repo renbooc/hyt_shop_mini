@@ -1,6 +1,8 @@
 {
   "enablePullDownRefresh": true,
   "usingComponents": {
-	  "component-popup": "/components/popup/popup"
+    "component-popup": "/components/popup/popup",
+    "van-skeleton": "/miniprogram/miniprogram_npm/@vant/weapp/skeleton/index"
+    
   }
 }

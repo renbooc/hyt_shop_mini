@@ -11,7 +11,7 @@ Page({
 		post_data: {},
 		goods_list: null,
 		init_category_id: '909',
-		// loading: true,
+		loading: true, // 开启骨架屏
 		user: null,
 		popup_status: false,
 
@@ -79,13 +79,21 @@ Page({
 						data_content: data_content,
 						data_list_loding_status: category.length == 0 ? 0 : 3,
 						data_bottom_line_status: true,
-					});
-						
-
+						loading: false,
+          });
+          
+          console.log('init===>',this.data.post_data)
+          //默认显示909分类商品
+          if (this.data.post_data) {
+            this.getCategoryGoodsList({category_id: this.data.init_category_id})
+          } else {
+            this.getCategoryGoodsList({category_id: this.data.post_data})
+          }
 				} else {
 					this.setData({
 						data_list_loding_status: 0,
 						data_bottom_line_status: true,
+						loading: false,
 					});
 
 					app.showToast(res.data.msg);
@@ -96,16 +104,12 @@ Page({
 				this.setData({
 					data_list_loding_status: 2,
 					data_bottom_line_status: true,
+					loading: false,
 				});
 				app.showToast("服务器请求出错");
 			}
-		});
-		//默认显示909分类商品
-		if (!this.data.post_data) {
-			this.getCategoryGoodsList(this.data.init_category_id)
-		} else {
-			this.getCategoryGoodsList(this.data.post_data)
-		}
+    });
+
 	},
 
 	// 下拉刷新
@@ -133,7 +137,6 @@ Page({
 		var post_data = this.data.post_data;
 		// post_data['page'] = this.data.data_page;
 		post_data['category_id'] = category_id;
-
 		this.getCategoryGoodsList(post_data);
 		this.data.post_data['category_id'] = category_id;
 	},
@@ -142,7 +145,7 @@ Page({
 	getCategoryGoodsList(post_data) {
 		wx.showLoading({
 			title: '加载中...'
-		});
+    });
 		wx.request({
 			url: app.get_request_url("index", "search"),
 			method: "POST",
@@ -152,12 +155,13 @@ Page({
 				'content-type': 'application/x-www-form-urlencoded'
 			},
 			success: res => {
+        console.log('cate===>', res)
 				wx.hideLoading();
 				wx.stopPullDownRefresh();
 				if (res.data.code == 0) {
 					if (res.data.data.data.length > 0) {
 						var goods_list = []
-						goods_list = res.data.data;
+            goods_list = res.data.data;
 					}
 				}
 				this.setData({

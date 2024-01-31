@@ -8,6 +8,7 @@
         "component-icon-nav": "/components/icon-nav/icon-nav",
         "component-banner": "/components/slider/slider",
         "van-grid": "/miniprogram/miniprogram_npm/@vant/weapp/grid/index",
-        "van-grid-item": "/miniprogram/miniprogram_npm/@vant/weapp/grid-item/index"
+        "van-grid-item": "/miniprogram/miniprogram_npm/@vant/weapp/grid-item/index",
+        "van-skeleton": "/miniprogram/miniprogram_npm/@vant/weapp/skeleton/index"
     }
 }
