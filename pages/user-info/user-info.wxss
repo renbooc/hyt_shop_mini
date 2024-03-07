@@ -5,22 +5,39 @@
 }
  .nav-box .nav-item {
 	border-radius: 10px;
-	height: 220rpx;
+	height: 460rpx;
 	box-sizing: border-box;
 	padding: 40rpx 20rpx;
-
 }
 .nav-item .avatar {
 	width: 100rpx;
 	height: 100rpx;
 	border-radius: 50%;
 	position: absolute;
-	top: 20rpx;
-	right: 20rpx;
+	top: -10rpx;
+	right: 0;
+}
+.avatar-wrapper{
+  background: #ffffff;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  position: absolute;
+  top: 24rpx;
+  right: 20rpx;
 }
 .item{
-	margin-top: 40px;
+	margin-top: 60rpx;
 }
+
+.nav-item-list {
+	border-radius: 10px;
+	height: 260rpx;
+	box-sizing: border-box;
+	padding: 40rpx 20rpx;
+}
+
+
 .change-user{
 	border-radius: 10px;
 	height: 110rpx;

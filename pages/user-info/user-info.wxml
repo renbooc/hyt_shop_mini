@@ -1,33 +1,45 @@
 <view class="nav-box">
-	
+
   <view class="nav-item br-b item-avatar bg-white">
-	<view>
-		<text>头像</text>
-		<image src="{{avatar}}" class=" avatar fr" mode="widthFix"></image>
-	</view>
-	<view class="item"  >
-		<text>昵称</text>
-		<text class="fr">{{nickname}}</text>
-	</view>
+    <view>
+      <text>头像</text>
+      <button class="avatar-wrapper fr" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" >
+        <image class="avatar" src="{{avatar}}" mode="widthFix"></image>11
+      </button>
+      <!-- <view class='fr'>
+        <image src="{{avatar}}" class="avatar" mode="widthFix"></image>
+        <span class="edit-text">上传</span>
+      </view> -->
+    </view>
+    <view style="margin-top: 40px;">
+      <text>昵称</text>
+      <text class="fr">{{nickname}}</text>
+    </view>
+    <view class="item">
+      <text>企业名称</text>
+      <text class="fr">{{username}}</text>
+    </view>
+    <view class="item">
+      <text>企业地址</text>
+      <text class="fr">{{address}}</text>
+    </view>
   </view>
-	
-  <view class="nav-item br-b item-avatar bg-white mt-10">
-  	<view>
-  		<text>性别</text>
-  		<text class="fr" wx:if="{{gender == '0'}}">男</text>
-		<text class="fr" wx:else>女</text>
-  	</view>
-  	<view class="item"  >
-  		<text>手机号码</text>
-  		<text class="fr">{{customer_service_tel}}</text>
-  	</view>
-  </view>  
-	  
-  <view class="br-b item-avatar bg-white mt-10 change-user" >
+
+  <view class="nav-item-list br-b bg-white mt-10">
+    <view>
+      <text>手机号码</text>
+      <text class="fr">{{customer_service_tel}}</text>
+    </view>
+    <view class="item">
+      <text>建档时间</text>
+      <text class="fr">{{add_time_text}}</text>
+    </view>
+  </view>
+
+  <!-- <view class="br-b item-avatar bg-white mt-10 change-user" >
   	<view class="arrow-right" bindtap="change_user_event">
   		<text>切换账号</text>
   	</view>
-  </view> 	  
-  
-  
+  </view> 	   -->
+
 </view>

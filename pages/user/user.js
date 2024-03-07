@@ -34,11 +34,12 @@ Page({
   },
 
   init(e) {
-    var user = app.get_user_info(this, "init"),
+    var user = app.get_user_info(this, "init")
       self = this;
 	  self.setData({
 		  user: user,
-	  })
+    })
+
     if (user != false) {
       // 用户未绑定用户则转到登录页面
       if (app.user_is_need_login(user)) {
@@ -67,8 +68,10 @@ Page({
         });
         
         self.get_data();
+        self.auth_user_notice(); 
       }
     }
+
   },
 
   // 获取数据
@@ -83,7 +86,6 @@ Page({
         wx.stopPullDownRefresh();
         if (res.data.code == 0) {
           var data = res.data.data;
-		  console.log(res.data.data)
           // 订单数量处理
           var temp_user_order_status_list = this.data.user_order_status_list;
           if ((data.user_order_status || null) != null && data.user_order_status.length > 0) {
@@ -188,5 +190,14 @@ Page({
 	  wx.navigateTo({
 	    url: "/pages/login/login?event_callback=init"
 	  });
+  },
+
+  auth_user_notice() {
+    if ( !this.data.user || this.data.user.status !== '0' ){
+      wx.redirectTo({
+        url: '/pages/notice/notice',
+      })
+    }
   }
+
 });

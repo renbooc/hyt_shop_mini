@@ -3,8 +3,8 @@
     "pages/index/index",
     "pages/goods-category/goods-category",
     "pages/cart/cart",
-    "pages/user/user",
     "pages/buy/buy",
+    "pages/user/user",
     "pages/web-view/web-view",
     "pages/login/login",
     "pages/paytips/paytips",
@@ -71,7 +71,9 @@
     "pages/goods-news/goods-news",
     "pages/goods-promo/goods-promo",
     "pages/user-info/user-info",
-    "pages/goods-valid/goods-valid"
+    "pages/goods-valid/goods-valid",
+    "pages/notice/notice"
+  
   ],
   "permission": {
     "scope.userLocation": {

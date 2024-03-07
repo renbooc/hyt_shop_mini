@@ -1,0 +1,26 @@
+.container{
+  padding-top: 200rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.icon{
+  width: 160rpx;
+  height: 160rpx;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d2364c;
+  border-radius: 50%;
+}
+.info{
+  color: #333333;
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0 auto;
+}
+.content{
+  margin: 20px auto;
+  color: #333333;
+}

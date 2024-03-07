@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="icon">
+    <van-icon name="fail" color="white" size="60px" />
+  </view>
+  <view class="info">授权失败</view>
+  <view class="content">和盛健康平台企业授权请提供企业有效证照建档开户</view>
+
+  <view>
+    <import src="/pages/lib/online-service/content.wxml" />
+    <template is="online_service"></template>
+  </view>
+</view>

@@ -21,18 +21,19 @@ Page({
     plugins_limitedtimediscount_is_show_time: true,
     plugins_limitedtimediscount_timer: null,
   },
-  
+
   onShow() {
     this.init();
-
     // 显示分享菜单
     app.show_share_menu();
+
+    this.auth_user_notice();
+
   },
 
   // 获取数据列表
   init() {
     var self = this;
-
     // 加载loding
     this.setData({
       data_list_loding_status: 1,
@@ -46,13 +47,14 @@ Page({
       dataType: "json",
       success: res => {
         wx.stopPullDownRefresh();
-        self.setData({load_status: 1});
-		
+        self.setData({
+          load_status: 1
+        });
+
         if (res.data.code == 0) {
           var data = res.data.data;
-		  console.log("data==>", data)
           self.setData({
-            user: data.user,
+            // user: data.user,
             data_bottom_line_status: true,
             banner_list: data.banner_list || [],
             navigation: data.navigation || [],
@@ -69,18 +71,17 @@ Page({
 
           // 导航购物车处理
           var cart_total = data.common_cart_total || 0;
-          if (cart_total <= 0)
-          {
+          if (cart_total <= 0) {
             app.set_tab_bar_badge(3, 0);
           } else {
             app.set_tab_bar_badge(3, 1, cart_total);
           }
 
           // 限时秒杀倒计时
-          if (this.data.plugins_limitedtimediscount_is_valid == 1)
-          {
+          if (this.data.plugins_limitedtimediscount_is_valid == 1) {
             this.plugins_limitedtimediscount_countdown();
           }
+
         } else {
           self.setData({
             data_list_loding_status: 0,
@@ -88,12 +89,12 @@ Page({
           });
 
           // app.showToast(res.data.msg);
-		  wx.showToast({
-		    title: res.data.msg,
-		    icon: 'none',
-		  	mask: true,
-		    duration: 20000
-		  })
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            mask: true,
+            duration: 20000
+          })
         }
       },
       fail: () => {
@@ -116,10 +117,10 @@ Page({
       app.showToast("请输入搜索关键字");
       return false;
     }
-    
+
     // 进入搜索页面
     wx.navigateTo({
-      url: '/pages/goods-search/goods-search?keywords='+keywords
+      url: '/pages/goods-search/goods-search?keywords=' + keywords
     });
   },
 
@@ -203,5 +204,16 @@ Page({
       path: '/pages/index/index?referrer=' + user_id
     };
   },
+
+  // 未授权或未激活用户跳转授权失败页面
+  auth_user_notice() {
+    var user = app.get_user_info(this, "init")
+    // console.log('user11==>', user)
+    if (user && user.status !== '0') {
+      wx.redirectTo({
+        url: '/pages/notice/notice',
+      })
+    }
+  }
 
 });

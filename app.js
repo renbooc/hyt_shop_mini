@@ -1,3 +1,5 @@
+const { TickSystem } = require("XrFrame/systems");
+
 App({
 	data: {
 		// 用户登录缓存key
@@ -19,7 +21,7 @@ App({
 		cache_launch_info_key: "cache_shop_launch_info_key",
 
 		// 默认用户头像
-		default_user_head_src: "/images/default-user.png",
+		default_user_head_src: "/images/default-user-avatar.png",
 
 		// 成功圆形提示图片
 		default_round_success_icon: "/images/default-round-success-icon.png",
@@ -187,9 +189,9 @@ App({
 		if (user == false) {
 			// 唤醒用户授权
 			this.user_login(object, method);
-
 			return false;
 		} else {
+      
 			return user;
 		}
 	},
@@ -198,7 +200,7 @@ App({
 	 * 从缓存获取用户信息
 	 */
 	get_user_cache_info() {
-		let user = wx.getStorageSync(this.data.cache_user_info_key) || null;
+    let user = wx.getStorageSync(this.data.cache_user_info_key) || null;
 		if (user == null) {
 			return false;
 		}
@@ -257,9 +259,17 @@ App({
 								'content-type': 'application/x-www-form-urlencoded'
 							},
 							success: (res) => {
-								wx.hideLoading();
+                wx.hideLoading();
+
+                // 未授权或未激活用户无法查看页面 by renbooc 2024-03-07
+                if(res.data.data.status !== '0'){
+                  wx.redirectTo({
+                    url: '/pages/notice/notice',
+                  })
+                };
 								if (res.data.code == 0) {
-									var data = res.data.data;
+                  var data = res.data.data; 
+                
 									if ((data.is_user_exist || 0) == 1) {
 										wx.setStorage({
 											key: self.data.cache_user_info_key,
@@ -354,7 +364,7 @@ App({
 				'content-type': 'application/x-www-form-urlencoded'
 			},
 			success: (res) => {
-				wx.hideLoading();
+        wx.hideLoading();
 				if (res.data.code == 0) {
 					wx.setStorage({
 						key: self.data.cache_user_info_key,
