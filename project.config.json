@@ -41,10 +41,15 @@
     "useCompilerPlugins": false,
     "ignoreUploadUnusedFiles": true,
     "useApiHook": false,
-    "useApiHostProcess": false
+    "useApiHostProcess": false,
+    "compileWorklet": false,
+    "localPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "compileType": "miniprogram",
-  "appid": "wx4443f7ae9d40e755",
+  "appid": "wxf7b9a3534064b354",
   "editorSetting": {
     "tabIndent": "insertSpaces",
     "tabSize": 2
@@ -54,5 +59,6 @@
   "packOptions": {
     "ignore": [],
     "include": []
-  }
+  },
+  "simulatorPluginLibVersion": {}
 }

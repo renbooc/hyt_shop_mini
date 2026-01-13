@@ -1,5 +1,3 @@
-const { TickSystem } = require("XrFrame/systems");
-
 App({
 	data: {
 		// 用户登录缓存key
@@ -73,13 +71,13 @@ App({
 		},
 
 		// 请求地址
-		request_url: "https://www.hsyy100.com/",
+		request_url: "https://www.hytyao.com/",
 		// request_url: 'http://www.yth.com/',
 		// request_url: 'https://nice.hsyy100.com/',
 
 		// 基础信息
-		application_title: "和盛医药健康",
-		application_describe: "海元堂品牌订货平台",
+		application_title: "海元堂订货通",
+		application_describe: "海元堂药业订货平台",
 
 		// 价格符号
 		price_symbol: "￥"
